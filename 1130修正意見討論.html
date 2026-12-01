@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期末成果檢視意見回覆說明</title>
+<style>
+/*
+VOICE  正式回覆文件：先給結論，逐項對照，事實與依據並陳，語氣平實。
+IDEA   政府計畫之「審查意見回覆對照表」，以 Blueprint 精密模式排版。
+PICTURE 22 項意見之處理總圖（依處理方式著色，標示兩運動同步者）。
+COLOUR and TYPE  淺灰畫布、白色版面、Cerulean 為主色、金色為本團隊檢視之簽名色；系統無襯線字體，欄位名用等寬。
+LAYOUT 左側章節導覽（窄螢幕改為頂部捲動列），主欄最寬 1240px，表格於手機改為逐列堆疊。
+*/
+:root{
+ color-scheme:light;
+ --canvas:#F6F7F9;--bg:#FFFFFF;--bg-1:#EDEFF2;--bg-2:#E5E8EB;
+ --text:#1C2127;--text-2:#5F6B7C;--text-3:#738091;--text-4:#8F99A8;
+ --line:#DCE0E5;--line-2:#C5CBD3;--line-s:#8F99A8;
+ --accent:#147EB3;--accent-d:#0C5174;--accent-bg:rgba(104,193,238,.15);--accent-ln:rgba(20,126,179,.35);
+ --success:#238551;--success-d:#165A36;--success-bg:rgba(35,133,81,.08);
+ --danger:#CD4246;--danger-d:#8E292C;
+ --gold:#D1980B;--gold-d:#5C4405;--gold-bg:rgba(209,152,11,.10);--gold-ln:rgba(209,152,11,.32);
+ --slate:#738091;--slate-d:#2F343C;--slate-bg:rgba(115,128,145,.10);
+ --radius:2px;
+ --elev-1:0 0 0 1px rgba(17,20,24,.1),0 1px 1px rgba(17,20,24,.2);
+ --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+ --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+ color-scheme:dark;
+ --canvas:#1C2127;--bg:#252A31;--bg-1:#2F343C;--bg-2:#383E47;
+ --text:#F6F7F9;--text-2:#C5CBD3;--text-3:#ABB3BF;--text-4:#8F99A8;
+ --line:#383E47;--line-2:#404854;--line-s:#738091;
+ --accent:#3FA6DA;--accent-d:#68C1EE;--accent-bg:rgba(63,166,218,.14);--accent-ln:rgba(63,166,218,.4);
+ --success:#32A467;--success-d:#72CA9B;--success-bg:rgba(50,164,103,.12);
+ --danger:#E76A6E;--danger-d:#FA999C;
+ --gold-d:#FBD065;--slate-d:#C5CBD3;--elev-1:0 0 0 1px rgba(0,0,0,.4);
+}}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --canvas:#1C2127;--bg:#252A31;--bg-1:#2F343C;--bg-2:#383E47;
+ --text:#F6F7F9;--text-2:#C5CBD3;--text-3:#ABB3BF;--text-4:#8F99A8;
+ --line:#383E47;--line-2:#404854;--line-s:#738091;
+ --accent:#3FA6DA;--accent-d:#68C1EE;--accent-bg:rgba(63,166,218,.14);--accent-ln:rgba(63,166,218,.4);
+ --success:#32A467;--success-d:#72CA9B;--success-bg:rgba(50,164,103,.12);
+ --danger:#E76A6E;--danger-d:#FA999C;
+ --gold-d:#FBD065;--slate-d:#C5CBD3;--elev-1:0 0 0 1px rgba(0,0,0,.4);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-padding-top:64px}
+body{font-family:var(--font-sans);background:var(--canvas);color:var(--text);font-size:14px;line-height:1.28581;-webkit-font-smoothing:antialiased;overflow-x:clip}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--bg-1);border:1px solid var(--line);border-radius:var(--radius);padding:0 4px;overflow-wrap:anywhere;color:var(--text)}
+a{color:var(--accent)}
+.ic{flex:none;vertical-align:-1px}
+
+/* topbar */
+.top{position:sticky;top:0;z-index:20;height:52px;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.mark{width:26px;height:26px;display:grid;place-items:center;background:var(--text);color:var(--bg);font:700 11px/1 var(--font-mono);flex:none}
+.top .nm{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .ver{margin-left:auto;font:500 11px/1 var(--font-mono);color:var(--text-3);white-space:nowrap}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1480px;margin:0 auto}
+.side{position:sticky;top:52px;align-self:start;height:calc(100vh - 52px);overflow:auto;padding:24px 12px;border-right:1px solid var(--line);background:var(--bg)}
+.side .lb{font-size:11px;color:var(--text-4);padding:0 10px;margin-bottom:8px}
+.side a{display:block;padding:8px 10px;margin-left:-2px;border-left:2px solid transparent;color:var(--text-2);text-decoration:none;font-size:13px;line-height:1.4}
+.side a:hover{background:var(--bg-1);color:var(--text)}
+.side a.on{background:var(--bg-1);border-left-color:var(--accent);color:var(--text)}
+.side a .ct{font-family:var(--font-mono);font-size:11px;color:var(--text-4);margin-left:4px}
+.toc-row{display:none}
+main{padding:28px clamp(16px,3vw,40px) 64px;max-width:1240px}
+
+/* title block */
+.hd{background:var(--bg);border:1px solid var(--line);box-shadow:var(--elev-1);border-radius:var(--radius);padding:24px 28px}
+.hd .pre{font-size:12px;color:var(--text-3)}
+.hd h1{font-size:26px;line-height:1.25;font-weight:650;margin:6px 0 4px;text-wrap:balance}
+.hd .sub{font-size:14px;color:var(--text-2)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:18px;border:1px solid var(--line)}
+.meta div{padding:10px 12px;border-right:1px solid var(--line)}
+.meta div:last-child{border-right:0}
+.meta dt{font-size:11px;color:var(--text-4)}
+.meta dd{font-size:13px;margin-top:4px;line-height:1.45}
+.lead{margin-top:18px;font-size:15px;line-height:1.7;color:var(--text);padding:14px 16px;border-left:2px solid var(--accent);background:var(--accent-bg)}
+.lead b{font-weight:650}
+
+/* sections */
+section{margin-top:36px}
+h2{font-size:18px;font-weight:650;display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line-2);margin-bottom:16px}
+h2 .ct{font:500 12px/1 var(--font-mono);color:var(--text-3)}
+.intro{font-size:14px;line-height:1.75;color:var(--text-2);margin:-4px 0 16px;max-width:78ch}
+.card{background:var(--bg);border:1px solid var(--line);box-shadow:var(--elev-1);border-radius:var(--radius);padding:20px}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--bg);border:1px solid var(--line);box-shadow:var(--elev-1);border-radius:var(--radius);padding:16px 18px}
+.kpi .kl{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-3)}
+.kpi .kv{font-size:32px;font-weight:600;letter-spacing:-.02em;margin-top:8px;font-feature-settings:'tnum'}
+.kpi .kv small{font-size:13px;color:var(--text-3);font-weight:500;margin-left:4px}
+.kpi.ok .kl{color:var(--success-d)} .kpi.ok{border-top:2px solid var(--success)}
+.kpi.prop .kl{color:var(--accent-d)} .kpi.prop{border-top:2px solid var(--accent)}
+.kpi.self .kl{color:var(--gold-d)} .kpi.self{border-top:2px solid var(--gold)}
+.kpi.all{border-top:2px solid var(--text)}
+
+/* item map */
+.map{margin-top:14px}
+.map .gh{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:600;margin:4px 0 8px}
+.map .gh span{font:500 11px/1 var(--font-mono);color:var(--text-3)}
+.tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.tiles.b{grid-template-columns:repeat(7,minmax(0,1fr))}
+.tile{position:relative;display:flex;flex-direction:column;gap:4px;min-height:66px;padding:8px 9px 8px 11px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--line-s);border-radius:var(--radius);text-decoration:none;color:var(--text);transition:background .15s}
+.tile:hover{background:var(--bg-1)}
+.tile.ok{border-left-color:var(--success)} .tile.prop{border-left-color:var(--accent)} .tile.note{border-left-color:var(--slate)}
+.tile .tn{font:600 12px/1 var(--font-mono);color:var(--text-3)}
+.tile .tt{font-size:12.5px;line-height:1.3;font-weight:550}
+.tile .sync{margin-top:auto;align-self:flex-start;font-size:10.5px;line-height:1;padding:3px 5px;color:var(--slate-d);background:var(--slate-bg);border:1px solid var(--line-2);border-radius:var(--radius)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--text-2)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:1px}
+.principles{margin-top:16px;display:grid;gap:10px}
+.principles li{list-style:none;display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);font-size:14px;line-height:1.7}
+.principles li b{font-weight:600;color:var(--text)}
+.principles li span{color:var(--text-2)}
+
+/* tags */
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;line-height:1;padding:5px 8px;border:1px solid currentColor;border-radius:var(--radius);white-space:nowrap}
+.tag.ok{color:var(--success-d);background:var(--success-bg)}
+.tag.prop{color:var(--accent-d);background:var(--accent-bg)}
+.tag.note{color:var(--slate-d);background:var(--slate-bg)}
+.tag.self{color:var(--gold-d);background:var(--gold-bg);border-color:var(--gold-ln)}
+
+/* response table */
+.tw{background:var(--bg);border:1px solid var(--line-2);border-radius:var(--radius);box-shadow:var(--elev-1)}
+.rt{width:100%;border-collapse:collapse;table-layout:fixed}
+.rt col.w-no{width:52px} .rt col.w-is{width:27%} .rt col.w-ha{width:190px}
+.rt thead th{font-size:12px;font-weight:600;color:var(--text-3);text-align:left;padding:10px 12px;background:var(--bg-1);border-bottom:1px solid var(--line-2);position:sticky;top:52px;z-index:2}
+.rt tbody tr{border-bottom:1px solid var(--line)}
+.rt tbody tr:last-child{border-bottom:0}
+.rt tbody tr:target{background:var(--accent-bg)}
+.rt td{vertical-align:top;padding:16px 12px;font-size:14px;line-height:1.72;color:var(--text)}
+.rt td p+p,.rt td p+ol,.rt td p+ul,.rt td ol+p,.rt td ul+p,.rt td .ev+p,.rt td ol+.ev,.rt td p+.ev,.rt td .ev+ol,.rt td ul+.ev{margin-top:8px}
+.rt ol,.rt ul{padding-left:1.4em}
+.rt li+li{margin-top:4px}
+.c-no .no{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 4px;font:600 13px/1 var(--font-mono);color:var(--text);border:1px solid var(--line-2);border-radius:var(--radius);background:var(--bg-1)}
+.c-no .no.g{color:var(--gold-d);border-color:var(--gold-ln);background:var(--gold-bg)}
+.c-is{background:color-mix(in srgb,var(--bg-1) 45%,var(--bg))}
+.c-is .ti,.rt .ti{font-weight:650;font-size:14.5px;line-height:1.5;margin-bottom:6px}
+.c-is .is,.c-is .sg{font-size:13.5px;color:var(--text-2);line-height:1.7}
+.c-is .sg{margin-top:6px}
+.k{display:inline-block;font-size:11px;font-weight:600;color:var(--text-3);border:1px solid var(--line-2);border-radius:var(--radius);padding:1px 5px;margin-right:6px;line-height:1.5;vertical-align:1px;white-space:nowrap}
+.ev{font-size:13px;line-height:1.7;color:var(--text-2);padding:9px 12px;background:var(--slate-bg);border-left:2px solid var(--slate)}
+.ev b{color:var(--slate-d);font-weight:600;margin-right:4px}
+.wh{margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--text-2)}
+.wh .k{display:block;width:max-content;margin:0 0 4px}
+.syncnote{margin-top:8px;font-size:12px;line-height:1.5;color:var(--slate-d);padding:5px 8px;background:var(--slate-bg);border-radius:var(--radius)}
+.tx{font-size:14px;line-height:1.72;color:var(--text-2)}
+.self-t col.w-no{width:52px} .self-t col.w-wh{width:220px}
+
+/* change table */
+.ch{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px}
+.ch col.w-obj{width:30%} .ch col.w-ref{width:120px}
+.ch thead th{font-size:12px;font-weight:600;color:var(--text-3);text-align:left;padding:9px 12px;background:var(--bg-1);border-bottom:1px solid var(--line-2)}
+.ch td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}
+.ch td.obj{font-weight:600}
+.ch td.ref{font-family:var(--font-mono);font-size:12px;color:var(--text-3)}
+.ch tr.grp th{text-align:left;font-size:13px;font-weight:650;padding:12px 12px 8px;background:var(--bg);border-bottom:1px solid var(--line-2);color:var(--accent-d)}
+
+/* confirm */
+.cf{counter-reset:c;display:grid;gap:8px}
+.cf li{counter-increment:c;list-style:none;display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);font-size:14px;line-height:1.6}
+.cf li::before{content:counter(c);display:grid;place-items:center;width:26px;height:26px;font:600 12px/1 var(--font-mono);color:var(--accent-d);border:1px solid var(--accent-ln);background:var(--accent-bg);border-radius:var(--radius)}
+.cf .ref{font:500 12px/1 var(--font-mono);white-space:nowrap;text-decoration:none;padding:6px 8px;border:1px solid var(--line-2);border-radius:var(--radius);color:var(--text-2)}
+.cf .ref:hover{border-color:var(--text);color:var(--text)}
+.next{margin-top:16px;font-size:14px;line-height:1.8;color:var(--text-2)}
+.next p+p{margin-top:8px}
+.fill{display:inline-block;padding:0 6px;border:1px dashed var(--gold);color:var(--gold-d);background:var(--gold-bg);border-radius:var(--radius);font-weight:600}
+.refs{margin-top:36px;padding-top:16px;border-top:1px solid var(--line-2);font-size:12.5px;line-height:1.8;color:var(--text-3)}
+.refs li{margin-left:1.3em}
+
+/* responsive */
+@media (max-width:1100px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ .side{display:none}
+ .toc-row{display:flex;gap:4px;position:sticky;top:52px;z-index:15;overflow-x:auto;padding:8px clamp(16px,3vw,40px);background:var(--bg);border-bottom:1px solid var(--line)}
+ .toc-row a{flex:none;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;color:var(--text-2);white-space:nowrap}
+ html{scroll-padding-top:104px}
+ .rt thead th{top:96px}
+ .tiles,.tiles.b{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:760px){
+ .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .meta div:nth-child(2){border-right:0}
+ .meta div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .principles li{grid-template-columns:minmax(0,1fr);gap:4px}
+ .stack,.stack tbody,.stack td{display:block;width:100%}
+ .stack colgroup,.stack thead{display:none}
+ .stack tr{display:block;padding:12px 4px}
+ .stack td{padding:6px 10px;background:none}
+ .stack td::before{content:attr(data-l);display:block;font-size:11px;font-weight:600;color:var(--text-4);margin-bottom:2px}
+ .stack td.c-no::before{display:none}
+ .ch td.ref{width:auto}
+ .cf li{grid-template-columns:32px minmax(0,1fr)}
+ .cf .ref{grid-column:2;justify-self:start}
+ .hd{padding:18px}
+ .top .ver{display:none}
+ .hd h1{font-size:22px}
+}
+@media (max-width:420px){.tiles,.tiles.b{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi .kv{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* print：正式文件版式 */
+@media print{
+ @page{size:A4 landscape;margin:12mm 12mm}
+ :root,:root[data-theme=dark]{color-scheme:light;--canvas:#fff;--bg:#fff;--bg-1:#F3F4F6;--text:#000;--text-2:#222;--text-3:#444;--text-4:#555;--line:#BBB;--line-2:#888;--accent-d:#0C5174;--success-d:#165A36;--gold-d:#5C4405;--slate-d:#2F343C;--danger-d:#8E292C;--elev-1:none}
+ body{font-family:"標楷體","DFKai-SB","BiauKai","Kaiti TC",serif;font-size:11.5pt;background:#fff}
+ .top,.side,.toc-row{display:none!important}
+ .wrap{display:block}
+ main{max-width:none;padding:0}
+ .rt thead th{position:static}
+ thead{display:table-header-group}
+ .rt td{font-size:11pt;line-height:1.55}
+ .c-is{background:#F7F7F7}
+ section{break-before:auto}
+ h2{break-after:avoid}
+ .tile:hover{background:none}
+}
+
+/* item 9 annex */
+.rt td p.more{margin-top:10px}
+.more a,.back a{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;text-decoration:none;padding:6px 10px;border:1px solid var(--accent-ln);background:var(--accent-bg);color:var(--accent-d);border-radius:var(--radius)}
+.more a:hover,.back a:hover{border-color:var(--accent)}
+.annex{margin-top:48px}
+.annex>.lead{margin:0 0 4px}
+.annex h3{font-size:15.5px;font-weight:650;margin:34px 0 10px;padding-left:10px;border-left:2px solid var(--accent);line-height:1.4}
+.annex .tx2{font-size:14.5px;line-height:1.85;color:var(--text);max-width:84ch}
+.annex .tx2+.tx2{margin-top:8px}
+.annex .sub2{margin-top:14px;color:var(--text-2);font-size:13.5px}
+.box{margin:12px 0;padding:10px 14px;font-size:14px;line-height:1.8;border-left:2px solid;max-width:96ch}
+.box .k{margin-right:8px}
+.scn{border-color:var(--accent);background:var(--accent-bg)}
+.ana{border-color:var(--gold);background:var(--gold-bg);margin-top:14px}
+.ana .k{color:var(--gold-d);border-color:var(--gold-ln)}
+.rl{padding-left:1.4em;font-size:14.5px;line-height:1.8;max-width:84ch}
+.rl li+li{margin-top:6px}
+.fig{margin:14px 0 8px;padding:18px 16px 14px;background:var(--bg);border:1px solid var(--line);box-shadow:var(--elev-1);border-radius:var(--radius)}
+.fig figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--text-3)}
+.fig figcaption b{color:var(--text-2);font-weight:650;margin-right:8px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cmp .gh2{font-size:13px;font-weight:650;line-height:1.5;color:var(--text);padding-bottom:6px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.pn{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.pn>div{text-align:center}
+.pn2{max-width:640px;margin:0 auto}
+.cap{margin-top:6px;font-size:12.5px;line-height:1.6;color:var(--text-2)}
+.cap .bad{color:var(--danger-d);font-weight:600}
+.cap .good{color:var(--success-d);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+.two>.fig{margin:0}
+.tsc{overflow-x:auto}
+.narrow{max-width:920px}
+.annex h4{font-size:14.5px;font-weight:650;margin:18px 0 6px;color:var(--text);line-height:1.5}
+.annex .why h4:first-child{margin-top:0}
+.annex .h4b{margin-top:22px}
+.lg{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:0;box-sizing:border-box}
+.lg-c{background:var(--accent);border-radius:50%}
+.lg-s{border:2px solid var(--gold);background:var(--bg)}
+.lg-k{border:2px solid var(--danger);border-radius:50%;background:var(--bg)}
+.gt th.pick,.gt td.pick{background:var(--accent-bg)}
+.gt thead th.pick{color:var(--accent-d)}
+.sv .cand2{fill:var(--bg);stroke:var(--gold);stroke-width:1.8}
+table.gt{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--bg);border:1px solid var(--line)}
+.gt th,.gt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.6}
+.gt thead th{background:var(--bg-1);font-size:12px;color:var(--text-3);font-weight:600;line-height:1.45}
+.gt tbody th{font-weight:600;color:var(--text)}
+.gt td.num{font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
+.gt.df tbody th{width:84px;white-space:nowrap;color:var(--text-3);font-size:12.5px}
+.back{margin-top:28px}
+.mkdefs{position:absolute;width:0;height:0;overflow:hidden}
+.mk-acc{fill:var(--accent)} .mk-gold{fill:var(--gold)}
+.sv{width:100%;height:auto;display:block;margin:0 auto;max-width:290px}
+.sv text{font-family:var(--font-sans);font-size:13px;fill:var(--text-2)}
+.sv .lbt{fill:var(--text);font-weight:600}
+.sv .sm{font-size:12px;fill:var(--text-3)}
+.sv .cf{fill:var(--bg)}
+.sv .tint{fill:var(--accent-bg)}
+.sv .tint2{fill:var(--success-bg)}
+.sv .ln{stroke:var(--line-2);stroke-width:1;fill:none}
+.sv .cb{fill:none;stroke:var(--text-3);stroke-width:1.4}
+.sv .net{stroke:var(--text-2);stroke-width:2.2;stroke-linecap:round}
+.sv .post{fill:var(--text-2)}
+.sv .buf{fill:none;stroke:var(--line-s);stroke-width:1;stroke-dasharray:4 3}
+.sv .ax{stroke:var(--accent);stroke-width:2.2;fill:none}
+.sv .axt{fill:var(--accent-d);font-weight:700;font-family:var(--font-mono)}
+.sv .org,.sv .ctr{fill:var(--accent);stroke:var(--bg);stroke-width:1.5}
+.sv .pt{fill:var(--gold);stroke:var(--bg);stroke-width:1.5}
+.sv .ptt{fill:var(--gold-d);font-weight:700;font-family:var(--font-mono)}
+.sv .ok{fill:var(--success);stroke:var(--bg);stroke-width:1.2}
+.sv .bad{fill:none;stroke:var(--danger);stroke-width:2}
+.sv .cand{fill:var(--bg);stroke:var(--danger);stroke-width:1.6}
+.sv .ldr{stroke:var(--text-3);stroke-width:1;fill:none}
+.sv .pl{fill:var(--text-3)}
+.sv .ld1{fill:var(--accent);stroke:var(--bg);stroke-width:1.5}
+.sv .ld2{fill:var(--gold);stroke:var(--bg);stroke-width:1.5}
+.sv .ring{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:3 2}
+.sv .tr1{stroke:var(--accent);stroke-width:2;fill:none}
+.sv .tr2{stroke:var(--gold);stroke-width:2;fill:none;stroke-dasharray:5 3}
+@media (max-width:980px){.cmp{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.two>.fig{max-width:360px;margin:0 auto;width:100%}}
+@media print{
+ .annex{break-before:page;margin-top:0}
+ .fig,.box,.gt,.cmp>div{break-inside:avoid}
+ .annex h3{break-after:avoid}
+ .more a,.back{border:0;background:none;padding:0}
+ .back{display:none}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><span class="mark">SD</span><span class="nm">運動數據資料標準｜期末成果檢視意見回覆說明</span><span class="ver">規範書第 1.0 版／資料標準 1.0.0</span></header>
+<nav class="toc-row" aria-label="章節">
+ <a href="#s1">一、回覆總覽</a><a href="#s2">二、須調整</a><a href="#s3">三、細節待討論</a><a href="#s4">四、一併修正</a><a href="#s5">五、異動彙整</a><a href="#s6">六、確認事項</a><a href="#ax1">附件一</a>
+</nav>
+<div class="wrap">
+<aside class="side" aria-label="章節導覽">
+ <p class="lb">章節</p>
+ <a href="#s1" data-s="s1">一、回覆總覽</a>
+ <a href="#s2" data-s="s2">二、須調整<span class="ct">8</span></a>
+ <a href="#s3" data-s="s3">三、細節待討論<span class="ct">14</span></a>
+ <a href="#s4" data-s="s4">四、本團隊一併修正<span class="ct">5</span></a>
+ <a href="#s5" data-s="s5">五、異動彙整</a>
+ <a href="#s6" data-s="s6">六、確認事項</a>
+ <a href="#ax1" data-s="ax1">附件一、第 9 項說明</a>
+</aside>
+<main>
+<div class="hd">
+ <p class="pre">115 年度「運動數據資料標準制定與示範推動計畫」｜期末成果</p>
+ <h1>羽球資料標準檢視意見回覆說明</h1>
+ <p class="sub">回覆國家運動科學中心對期末成果之羽球資料標準檢視意見（須調整 8 項、細節待討論 14 項）</p>
+ <dl class="meta">
+  <div><dt>回覆對象</dt><dd>國家運動科學中心</dd></div>
+  <div><dt>回覆單位</dt><dd>本團隊</dd></div>
+  <div><dt>日期</dt><dd>中華民國 115 年 11 月 30 日</dd></div>
+  <div><dt>對應版本</dt><dd>規範書第 1.0 版／資料標準 1.0.0（送審版本）</dd></div>
+ </dl>
+ <p class="lead"><b>結論：</b>22 項意見中，<b>12 項依建議辦理</b>；細節待討論各項中之 <b>10 項提出具體擬議方案</b>，請中心確認。另本團隊於檢視過程發現 5 處既有缺失，併提出修正方式。</p>
+</div>
+
+<section id="s1">
+ <h2>一、回覆總覽</h2>
+ <div class="kpis">
+  <div class="kpi all"><p class="kl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>意見總數</p><p class="kv">22<small>項</small></p></div>
+  <div class="kpi ok"><p class="kl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>依建議辦理</p><p class="kv">12<small>項</small></p></div>
+  <div class="kpi prop"><p class="kl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>擬議・請確認</p><p class="kv">10<small>項</small></p></div>
+  <div class="kpi self"><p class="kl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>本團隊一併修正</p><p class="kv">5<small>處</small></p></div>
+ </div>
+</section>
+
+<section id="s2">
+ <h2>二、須調整<span class="ct">8 項</span></h2>
+ <div class="tw"><table class="rt stack">
+<colgroup><col class="w-no"><col class="w-is"><col class="w-re"><col class="w-ha"></colgroup>
+<thead><tr><th>項次</th><th>運科中心意見</th><th>回覆說明</th><th>處理／修訂位置</th></tr></thead>
+<tbody>
+<tr id="i1">
+ <td class="c-no" data-l="項次"><span class="no">1</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">國外選手、賽事、場館、場地沒有正式中文名稱</p><p class="is"><span class="k">問題</span>外國選手、國際賽事、國外場館多無官方中文名稱；強行翻譯，各提供者譯名不一，無法比對。</p><p class="sg"><span class="k">建議</span>無正式中文名稱時填官方英文名稱（放寬長度），或加選填英文名稱欄、中文改條件必填；<code>Venue.city_code</code> 改條件式選填；Venue 增 <code>country_code</code>（ISO 3166-1）與 <code>city_name</code>。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>依建議辦理。名稱的作用在於辨識與比對，自行翻譯反而使同一對象出現多種寫法。修正如下：</p>
+<ol>
+<li><b>人員</b>：<code>full_name_zh</code> 之欄名即標明語別，不宜填入英文。羽球 Person 增列 <code>full_name_en</code>（官方英文姓名，以 BWF 或護照所載為準）；<code>full_name_zh</code> 改為條件式必填——有正式中文姓名者必填，無者留空，惟兩欄至少填一。棒球 Person 原有 <code>full_name_en</code>，同步改為條件式必填。</li>
+<li><b>組織、場館、賽事</b>：名稱欄（<code>org_name</code>、<code>venue_name</code>、<code>tournament_name</code>）不帶語別，定義改為「正式名稱：有正式中文名稱者填中文，無者填官方英文名稱，不自行翻譯」，長度由 60 字放寬為 100 字。場地名稱 <code>Court.court_name</code> 原即不限語文（如 Court 1），維持不變。</li>
+<li><b>場館</b>：<code>city_code</code> 改為條件式必填（位於我國境內者必填）；增列 <code>country_code</code>（所在國家，ISO 3166-1 Alpha-2，必填）與 <code>city_name</code>（城市名稱，境外場館填列，選填）。</li>
+</ol>
+<p>示範應用之品質回饋原對國際選手提出「請補中文譯名」之建議，與上述原則牴觸，一併改為「請提供官方英文姓名」。</p></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>依建議辦理</span><p class="wh"><span class="k">修訂位置</span>第一部 7.2 Person、Organization、Venue、Tournament；第二部、第三部資料典同名實體</p><p class="syncnote">涉及第一部共通規範或棒球篇，兩運動同步修正</p></td>
+</tr>
+<tr id="i2">
+ <td class="c-no" data-l="項次"><span class="no">2</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">DataProvider 類型</p><p class="is"><span class="k">問題</span>目前只有 <code>MANUAL_RECORDER</code>（人工紀錄單位），無法區分人工現場紀錄與影片標記。</p><p class="sg"><span class="k">建議</span>增加 <code>VIDEO_ANNOTATION</code>（依影片事後標註）；棒球同步。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>依建議辦理。兩者之誤差性質不同：現場紀錄為即時判定、無法回溯；影片標註可重播校正，但受機位與畫質限制。區分來源，使用者方能判讀資料之可信程度。</p>
+<ul>
+<li><code>provider_type</code> 增列 <code>VIDEO_ANNOTATION</code>（影像標註單位：依比賽或訓練影片事後標註）；<code>MANUAL_RECORDER</code> 之說明修正為「現場人工紀錄單位」。</li>
+<li>本欄屬第一部共通欄位，棒球同步修正。</li>
+<li>示範資料 ShuttleSet（研究團隊依轉播影片逐拍標註）改登錄為 <code>VIDEO_ANNOTATION</code>。</li>
+</ul></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>依建議辦理</span><p class="wh"><span class="k">修訂位置</span>第一部 7.2 DataProvider；第二部、第三部 DataProvider.provider_type</p><p class="syncnote">涉及第一部共通規範或棒球篇，兩運動同步修正</p></td>
+</tr>
+<tr id="i3">
+ <td class="c-no" data-l="項次"><span class="no">3</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">Rally 回合比分定義</p><p class="is"><span class="k">問題</span>「發生時」可解讀為回合開始前之比分；若採此解，Rally 無法記錄每局結束時之正確比分（差一分）。</p><p class="sg"><span class="k">建議</span>定義改為「回合結束後的比分」。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>依建議辦理。<code>score_a</code>／<code>score_b</code> 之定義改為「本回合結束後甲方（乙方）之比分」。如此每局最後一回合之比分即等於局分（<code>MatchGame.score_a_final</code>／<code>score_b_final</code>），兩者可交叉檢核。</p>
+<div class="ev"><b>示範資料佐證</b>　ShuttleSet 之 roundscore 即為回合結束後比分：以 2019 福州公開賽準決賽第一局為例，第 1 回合為 1：0，第 31 回合為 21：10，即該局局分。新定義與既有資料一致，資料不需重新轉換。</div>
+<p>重發球之回合比分不變（見第 21 項）；比分上限改依賽制（見第 13 項）。</p></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>依建議辦理</span><p class="wh"><span class="k">修訂位置</span>第三部資料典 Rally.score_a、score_b</p></td>
+</tr>
+<tr id="i4">
+ <td class="c-no" data-l="項次"><span class="no">4</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">選手所屬組織只能紀錄一個</p><p class="is"><span class="k">問題</span>選手換隊後，舊比賽會對到現在的隊伍。</p><p class="sg"><span class="k">建議</span>參照棒球 Roster 獨立一個實體，以 <code>effective_date</code> 記錄所屬組織之生效時間。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>依建議辦理。所屬組織是隨時間改變的關係，不宜作為人員之單一屬性。</p>
+<ol>
+<li>羽球新增「名冊（Roster）」實體：<code>person_id</code>、<code>org_id</code>、<code>effective_date</code>（生效日，必填）、<code>end_date</code>（結束日，選填；留空表示仍有效）。同一人得同時有多筆有效紀錄，如企業隊與國家代表隊（見第 19 項）。</li>
+<li>刪除 <code>Person.org_id</code>，比賽當時之所屬組織一律由名冊依比賽日期查得，避免同一事實存於兩處而互相矛盾。本標準尚未發布，刪除不影響既有使用者。</li>
+<li>棒球 Roster 同步增列 <code>end_date</code>。</li>
+</ol>
+<p>示範資料：羽協籤表於每次賽事均列選手所屬隊名，改為逐賽事寫入名冊。</p></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>依建議辦理</span><p class="wh"><span class="k">修訂位置</span>第三部新增 Roster、刪除 Person.org_id、ERD；第二部 Roster.end_date</p><p class="syncnote">涉及第一部共通規範或棒球篇，兩運動同步修正</p></td>
+</tr>
+<tr id="i5">
+ <td class="c-no" data-l="項次"><span class="no">5</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">影像解讀需要 FPS、解析度與機位</p><p class="is"><span class="k">問題</span>使用者拿不到影片檔就讀不到幀率，影格號換不成秒；各場幀率不同（約 30、25、24），幀率與解析度亦影響日後串接軌跡、骨架資料。</p><p class="sg"><span class="k">建議</span>參照棒球增設 VideoAsset，增加選填 FPS 與解析度；機位可用 [HORIZONTAL, VERTICAL]；註明影格以整場原始影片為準。棒球同步。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>依建議辦理。</p>
+<div class="ev"><b>示範資料佐證</b>　ShuttleSet 44 支影片，經影格號與時間推算，幀率即有 25（19 支）與 30（25 支）兩種；不記幀率，影格號確實無從換算為時間。</div>
+<ol>
+<li>羽球新增「影像檔（VideoAsset）」實體，一支影片一筆：所屬比賽或訓練課次（二擇一）、拍攝或提供單位、機位、儲存位址、幀率 <code>frame_rate_fps</code>（選填）、解析度 <code>frame_width_px</code>／<code>frame_height_px</code>（選填）、錄影起始時間、影片長度、取用權限。</li>
+<li>機位 <code>camera_view</code> 依建議訂代碼表：<code>HORIZONTAL</code>（側向機位，球場於畫面中呈橫向）、<code>VERTICAL</code>（縱向機位，自底線後方拍攝，球場於畫面中呈縱向，如轉播主機位）、<code>OTHER</code>。</li>
+<li>Shot 增列 <code>video_id</code> 指向影像檔；<code>video_frame_no</code> 明定為「於所屬影像檔（整場原始影片）中之影格序號，自 0 起算，不以剪輯片段計」。原 <code>Shot.video_uri</code>（單一影片位址）由影像檔取代後刪除。</li>
+<li>棒球 VideoAsset 同步增列幀率與解析度欄位，並與第一部共通欄位對齊（見第四節第 2 項）。</li>
+</ol></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>依建議辦理</span><p class="wh"><span class="k">修訂位置</span>第一部 7.2 VideoAsset；第三部新增 VideoAsset、Shot.video_id、video_frame_no、新增機位代碼表；第二部 VideoAsset</p><p class="syncnote">涉及第一部共通規範或棒球篇，兩運動同步修正</p></td>
+</tr>
+<tr id="i6">
+ <td class="c-no" data-l="項次"><span class="no">6</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">回合結束的影格</p><p class="is"><span class="k">問題</span>Rally 無回合結束之影格或時間；只有每一拍之擊球影格，最後一拍之後球何時落地沒有欄位，回合長度算不出來。</p><p class="sg"><span class="k">建議</span>Rally 加一個選填欄，保留最後一拍落地或停止的影格。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>依建議辦理。Rally 增列 <code>end_frame_no</code>（選填）：本回合最後一拍落地或成為死球（BWF Law 15）時之影格序號，與該回合各拍屬同一影像檔。</p>
+<p>回合長度＝（<code>end_frame_no</code>－第一拍影格序號）÷ 幀率。</p></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>依建議辦理</span><p class="wh"><span class="k">修訂位置</span>第三部資料典 Rally</p></td>
+</tr>
+<tr id="i7">
+ <td class="c-no" data-l="項次"><span class="no">7</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">回合結束原因缺一般犯規</p><p class="is"><span class="k">問題</span>CL-B03 沒有一般犯規，也沒有 OTHER；觸網、連擊、妨礙等（BWF Law 13）無代碼。「落點判斷失誤」只能填 WINNER，「掛網」與「未過網」都是 NET，無法區分。<code>Shot.error_type</code> 有 OTHER，Rally 卻沒有。</p><p class="sg"><span class="k">建議</span>增加一般犯規代碼，並評估選填之細分代碼或保留原始標記。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>依建議辦理，並一併更正現行代碼表之錯置。</p>
+<ol>
+<li>CL-B03 增列 <code>FAULT</code>（犯規：出界、球未過網、發球違例以外之違例，如選手觸網 Law 13.4.1、侵入對方場區 13.4.2–13.4.3、妨礙 13.4.4、故意干擾 13.4.5、持球拋擲 13.3.6、連擊 13.3.7–13.3.8、球觸及選手身體 13.3.4 等）與 <code>OTHER</code>（其他或無法判定）。</li>
+<li><b>更正</b>：現行 <code>NET</code>（觸網／未過網）同時引用 Law 13.3.2（球未越過球網）與 13.4.1（選手觸網）；後者為選手犯規，與球未過網性質不同，改歸 <code>FAULT</code>，<code>NET</code> 限指球未能越過球網。</li>
+<li><b>細分採兩層</b>：主代碼依上列（有標註者必填），Rally 另增列 <code>win_reason_detail</code>（選填，另訂代碼表），依 BWF Law 13 條文細項及學術標註類別訂定——<code>NET</code> 細分為掛網（球觸網後未越過）、未過網（球未觸網即落於本方）；<code>WINNER</code> 細分出落點判斷失誤（接球方判斷出界而未回擊，球落於界內）；<code>FAULT</code> 依前列條文細分。只有粗分類之來源只填主代碼。</li>
+<li><code>Shot.error_type</code> 同步增列 <code>FAULT</code>，與回合結束原因一致。</li>
+</ol>
+<div class="ev"><b>示範資料佐證</b>　ShuttleSet 3,683 回合中，掛網 840、未過網 376、落點判斷失誤約 50、犯規 4 回合，細分後均可保留原標註之區別。以示範應用之座標換算重算，掛網回合之落點中位數距球網 0.23 公尺、未過網 0.56 公尺，與上述定義相符。</div></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>依建議辦理</span><p class="wh"><span class="k">修訂位置</span>第三部 CL-B03、新增回合結束原因細分代碼表、Rally.win_reason_detail、Shot.error_type</p></td>
+</tr>
+<tr id="i8">
+ <td class="c-no" data-l="項次"><span class="no">8</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">Person：選手身高</p><p class="is"><span class="k">問題</span>Person 實體沒有身高欄。</p><p class="sg"><span class="k">建議</span>增加身高選填欄位。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>依建議辦理。羽球 Person 增列 <code>height_cm</code>（身高，選填，decimal(5,1)，100.0–250.0 cm），定義與棒球 <code>Person.height_cm</code> 一致。本欄記錄最近一次量測值；成長期選手之歷次量測，宜以檢測紀錄另行保存。</p></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>依建議辦理</span><p class="wh"><span class="k">修訂位置</span>第三部資料典 Person</p></td>
+</tr>
+</tbody></table></div>
+</section>
+
+<section id="s3">
+ <h2>三、細節待討論<span class="ct">14 項</span></h2>
+ <p class="intro">中心列為待討論之各項，本團隊均提出具體方案：其中 4 項與中心之建議方向一致，即依建議辦理；其餘 10 項為本團隊擬議，請中心確認（彙整於第六節）。</p>
+ <div class="tw"><table class="rt stack">
+<colgroup><col class="w-no"><col class="w-is"><col class="w-re"><col class="w-ha"></colgroup>
+<thead><tr><th>項次</th><th>運科中心意見</th><th>回覆說明</th><th>處理／修訂位置</th></tr></thead>
+<tbody>
+<tr id="i9">
+ <td class="c-no" data-l="項次"><span class="no">9</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">座標軸的方向</p><p class="is"><span class="k">問題</span>選手每局換邊時，座標系是否跟著對調，還是永遠不變？兩種定義下同一落點之座標不同。</p><p class="sg"><span class="k">建議</span>目前方向：座標系整場固定不變，原點設在球場長邊中間或其中一個角落。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>本項經 115 年 11 月 30 日討論，中心關切兩點：選手換邊後座標如何處理；資料匯入 3D 軟體或合併多個來源時，座標整體轉錯 180 度而不易察覺。本團隊擬議如下，請中心確認：</p>
+<ol>
+<li><b>座標系整場固定</b>：依中心方向辦理。現行第三部 1.4 以「面向對手場區」界定軸向，未指明以何方為準，選手換邊時軸向即隨之轉向，修正為——以甲方（<code>Match</code> 之 side A）第一局開局時所在之半場為 Y 負向、乙方半場為 Y 正向；站在甲方半場面向球網時之右手方向為 X 正向；高度以地面為零、向上為正（右手座標系）；單位公尺；整場不隨換邊改變。訓練情境以受訓者所在半場為 Y 負向。顯示時再轉換為個別選手之視角，標準層一律以本座標系儲存。</li>
+<li><b>原點維持球網中點</b>（球網與中線交點於地面之投影）：此點為單打與雙打場地共用之中心，與觀看方向及場地線之量法無關，無須另行指定；X、Y 之正負號分別表示位於中線哪一側、球網哪一側，轉換為選手視角時兩者同時變號即可。中心所提之角落與長邊中點（網柱正下方），須另行指定端點、側邊及以雙打或單打邊線為準，指定錯誤時資料仍落在場內，難以察覺；長邊中點僅消除 X 之正負號，前後顛倒時仍無法由數值看出。需以角落為原點者，X 加 3.05 m、Y 加 6.70 m 即可換算。三者之比較詳見附件一第三節。</li>
+<li><b>防止座標整體轉錯</b>：品質檢核新增兩項依羽球規則判定之檢核——擊球者應位於其當局所在半場（BWF Laws 10.2.1、11.2）；發球方得分為零或偶數時自右發球區發球、奇數時自左發球區（Laws 10.1、11.1）。以每局統計判斷，違反過半即列入複核。</li>
+<li><b>擊球者所在半場</b>：有站位資料者依 <code>player_y_m</code> 之正負判定；無者依換邊規則推得（第一、二局結束時，及第三局一方先達 11 分〔3×15 制為 8 分〕時換邊）。</li>
+</ol>
+<div class="ev"><b>示範資料</b>　ShuttleSet 之比賽清單已記錄 A 選手第一局所在半場，經與站位資料核對 44 場一致，均可逐場換算為上述座標系。將座標故意弄錯後檢核 104 局：正確資料無誤報；左右顛倒、前後顛倒及整個轉半圈（整場轉 180 度）三種情形，均 104 局全數檢出。</div>
+<p class="more"><a href="#ax1">說明、情境與圖例詳見附件一（另頁）<span aria-hidden="true">→</span></a></p></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag prop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>擬議・請確認</span><p class="wh"><span class="k">修訂位置</span>第三部 1.4、1.5；Shot 各座標欄位附註；示範應用之資料轉換與品質檢核（新增座標檢核 2 項）</p></td>
+</tr>
+<tr id="i10">
+ <td class="c-no" data-l="項次"><span class="no">10</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">Shot 座標超出值域怎麼辦</p><p class="is"><span class="k">問題</span>實際座標超出值域時如何處理；截斷會改掉球的實際位置，與「保留原始 XY 最重要」之方向不一致。</p><p class="sg"><span class="k">建議</span>若保留原值，須放寬值域；若留空或以值域最大值取代，可將原值存原始層。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>本團隊擬議如下，請中心確認：</p>
+<ol>
+<li>同意「保留原始座標」之方向：<b>不截斷、不以值域上下限取代</b>。</li>
+<li><b>放寬值域</b>：8 個座標欄位（落點、擊球點、擊球者、接球方）之值域由「邊線外 1.5 公尺」放寬為「邊線外 3 公尺」：X −6.05–6.05 m、Y −9.70–9.70 m。</li>
+<li><b>放寬後仍超出者</b>：依第一部 9.11，值域為正規化後之檢核標準，不作為收件門檻——原值保留於標準層，列入品質問題清單供人工複核，不予清除；原始像素座標另保存於原始層。</li>
+</ol>
+<div class="ev"><b>示範資料佐證</b>　以示範應用之換算方式重算 ShuttleSet 約 13.8 萬組座標，超出現行值域者 16 組（落點 X 方向 15 組，最遠距中線 5.51 公尺；擊球點 Y 方向 1 組，距球網 9.80 公尺）。放寬後僅餘後者 1 組，疑為標註誤差，依前項保留並列入複核。</div></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag prop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>擬議・請確認</span><p class="wh"><span class="k">修訂位置</span>第三部 1.4；Shot 8 個座標欄位</p></td>
+</tr>
+<tr id="i11">
+ <td class="c-no" data-l="項次"><span class="no">11</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">Shot 雙打四人的站位</p><p class="is"><span class="k">問題</span>若雙打每拍四人之座標都有標註，現行標準只存得下擊球者與一位接球方，兩位搭檔之位置無法保留；雙打情境下如何判定誰為主要接球方，也須定義。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>本團隊擬議如下，請中心確認：</p>
+<ol>
+<li>Shot 增列擊球方搭檔位置 <code>partner_x_m</code>、<code>partner_y_m</code> 與接球方搭檔位置 <code>opponent_partner_x_m</code>、<code>opponent_partner_y_m</code>：選填、限雙打，座標系與值域同其他座標欄位。每拍四人之位置均可保存。</li>
+<li><b>接球方之判定</b>：為「下一拍之擊球者」；本拍為回合最後一拍時，為距落點較近之對手。單打即為對手。</li>
+<li>各位置所屬之人據此推得：擊球方搭檔為擊球者所屬配對之另一人；接球方即下一拍之 <code>person_id</code>。</li>
+</ol></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag prop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>擬議・請確認</span><p class="wh"><span class="k">修訂位置</span>第三部 1.5；Shot</p></td>
+</tr>
+<tr id="i12">
+ <td class="c-no" data-l="項次"><span class="no">12</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">雙打配對的唯一性與甲乙順序</p><p class="is"><span class="k">問題</span>同兩人再次搭檔是否沿用同一筆 Pair；甲、乙順序如何判定，若順序沒定，同一組合可能有兩筆 Pair。</p><p class="sg"><span class="k">建議</span>討論是否註明唯一性規則，並定好甲乙順序（例如 <code>person_id</code> 小的當甲）。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>依建議辦理，於 Pair 註明：</p>
+<ol>
+<li>同兩人搭檔同一雙打類別（<code>discipline</code>）僅建一筆 Pair，再次搭檔沿用同一筆——此即第三部 2.2 將配對獨立為實體之目的：使配對得跨賽事累積成績與排名。</li>
+<li>甲乙順序依中心建議：<code>player_a_id</code> 為兩人中 <code>person_id</code> 較小者，由平台於寫入時正規化，上傳者不需自行排序。</li>
+<li>（<code>player_a_id</code>、<code>player_b_id</code>、<code>discipline</code>）設唯一索引，從結構上防止重複建檔；<code>formed_date</code> 定義為兩人首次搭檔之日期。</li>
+</ol></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>依建議辦理</span><p class="wh"><span class="k">修訂位置</span>第三部 2.2；Pair</p></td>
+</tr>
+<tr id="i13">
+ <td class="c-no" data-l="項次"><span class="no">13</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">賽制 21 分制與 15 分制</p><p class="is"><span class="k">問題</span>Match 沒有賽制欄；BWF 已通過 3×15 制（2027-01-04 生效），沒有賽制欄，15-13 是打完還是沒打完判斷不出來，「30 分封頂」也只適用 21 分制。</p><p class="sg"><span class="k">建議</span>加必填之賽制欄與代碼表（3×21、3×15），不設預設值；局分上限改為依賽制。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>依建議辦理。BWF 會員大會已於 2026 年 4 月通過 3×15 制，2027 年 1 月 4 日起為標準計分制；3×21 保留為替代計分制，國內賽事主辦單位得選用。兩制將長期並存，必須逐場宣告。</p>
+<ol>
+<li>Match 增列 <code>scoring_system</code>（必填，不設預設值），代碼表：<code>BO3_21</code>（三局兩勝、每局 21 分；20 平後須領先 2 分，29 平時先得第 30 分者勝）、<code>BO3_15</code>（三局兩勝、每局 15 分；14 平後須領先 2 分，20 平時先得第 21 分者勝）、<code>OTHER</code>（其他經核准之計分制）。</li>
+<li><code>MatchGame.score_a_final</code>／<code>score_b_final</code> 及 <code>Rally.score_a</code>／<code>score_b</code> 之上限改為「依賽制：<code>BO3_21</code> 為 30、<code>BO3_15</code> 為 21」，檢核依 <code>scoring_system</code> 判定。</li>
+<li>代碼表一併註明兩制之局中間歇與第三局換邊時點（3×21 為 11 分、3×15 為 8 分）。</li>
+</ol>
+<p>示範資料均為 3×21 制，轉換時填 <code>BO3_21</code>。</p></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>依建議辦理</span><p class="wh"><span class="k">修訂位置</span>第三部 Match、MatchGame、Rally；新增賽制代碼表</p></td>
+</tr>
+<tr id="i14">
+ <td class="c-no" data-l="項次"><span class="no">14</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">比賽（Match）層級的資料提供者</p><p class="is"><span class="k">問題</span>只有 Shot、Session 有 <code>provider_id</code>，Match 沒有；影片標註資料整場同一來源，每一拍都要重複填。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>依建議辦理。Match 增列 <code>provider_id</code>（選填）；<code>Shot.provider_id</code> 改為「未填時以所屬比賽（或課次）之 <code>provider_id</code> 為準；同一場有多個來源時方逐拍填列」。整場同一來源者只需填一次。</p></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>依建議辦理</span><p class="wh"><span class="k">修訂位置</span>第三部 Match、Shot.provider_id</p></td>
+</tr>
+<tr id="i15">
+ <td class="c-no" data-l="項次"><span class="no">15</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">球種分類</p><p class="is"><span class="k">問題</span>部分資料標註採較粗分類，「網前小球」「推撲球」各對到兩種以上代碼，選不出單一值；例如推撲球是 PUSH 還是 RUSH，網前小球可能是放小球、擋小球或勾球。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>本團隊擬議如下，請中心確認：</p>
+<ol>
+<li><b>細分、大類兩層並存</b>：新增球種大類代碼表，CL-B02 之 18 種球種逐一標註所屬大類；Shot 增列 <code>shot_category</code>（條件式必填）。已標註細分球種者，大類由對照表導出；只有粗分類之來源只填 <code>shot_category</code>，<code>shot_type</code> 留空，不得勉強擇一細分代碼。</li>
+<li><b>大類之劃分</b>：擬參照 ShuttleSet 研究團隊於後續研究所採之十類合併——發短球、發長球、網前球、推撲球、殺球、接殺防守、平球、挑球、長球、切球；例如推球、撲球歸推撲球，放小球、勾球歸網前球。</li>
+<li><b>需確認處</b>：該十類將擋小球歸入「接殺防守」，與中心「網前小球」包含擋小球之用法不同。請中心提供現行標註所用之粗分類清單；大類劃分以中心實際標註之分類為準，並註明與學術資料集之對照。</li>
+</ol></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag prop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>擬議・請確認</span><p class="wh"><span class="k">修訂位置</span>第三部 CL-B02、新增球種大類代碼表、Shot.shot_category</p></td>
+</tr>
+<tr id="i16">
+ <td class="c-no" data-l="項次"><span class="no">16</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">識別碼相關</p><p class="is"><span class="k">問題</span>① <code>*_id</code> 與 <code>*_code</code> 全部必填，上傳者直接以此標準上傳時，兩者須由平台配發而無法上傳；可否以上傳者原始編碼替代，ETL 時再由平台重新配發？② 國外選手、配對、賽事是否也套用 TW 前綴？③ 不同來源之同一選手在未提供個資的情況下，要如何建檔？</p></td>
+ <td class="c-re" data-l="回覆說明"><p><b>① 可以。</b>依 115 年 11 月 30 日討論，經通用 API 上傳之資料係以原始格式封存，識別碼改由資料轉換流程於寫入標準層時統一配發：<code>*_id</code>（內部流水號）上傳時一律不提供；<code>*_code</code>（業務碼）依編碼規則配發，上傳者以來源系統之原始編碼上傳即可。轉換流程同時保存「來源編碼—業務碼」之對映，同一來源日後再上傳即可對回同一筆。必填之要求適用於正規化後之標準層，不作為收件門檻（第一部 9.11）。本規則補入第一部 6.5 與 9.9。</p>
+<p><b>② 是。</b>業務碼之「TW」表示發碼之平台（臺灣運動數據平台），不表示國籍或所在地；凡登錄於本平台者，不分國籍一律以 TW 開頭。國籍另記於 <code>Person.nationality</code>，場館所在國另記於 <code>Venue.country_code</code>（第 1 項）。如同圖書館為外文書編的館藏號，仍是本館的編號格式，出版國另記於出版地欄。</p>
+<p><b>③ 依序判定同一人：</b></p>
+<ol>
+<li>有 <code>person_key</code>（由既有知情同意授權平台以身分證統一編號雜湊產生）者依其對照。依 11 月 30 日討論，目前上傳資料尚未含此值；提供前依下列第 2、3 款判定。</li>
+<li>無個資者，以姓名（中文或英文）＋出生日期＋國籍比對；國際選手另得以 BWF 選手編號輔助——參加 BWF 認可賽事之選手均須具備唯一之 BWF 編號（由各會員協會建立），建議 Person 增列選填欄位 <code>bwf_player_id</code>。</li>
+<li>仍無法確認者，先分別建檔並列入品質問題清單（示範應用已有「同名不同隊」之提示），經人工確認後合併：保留一筆，其餘之業務碼對映至保留者。</li>
+</ol>
+<p>上述 ①③ 即規範書版本修訂紀錄所列待決事項②「識別碼對映與流水號發放之權責歸屬」及③「API 對外顯示之識別碼形式」之內容，建議中心一併裁示。</p></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>說明及擬議</span><p class="wh"><span class="k">修訂位置</span>第一部 6.5、9.9；第三部 Person.bwf_player_id</p><p class="syncnote">涉及第一部共通規範或棒球篇，兩運動同步修正</p></td>
+</tr>
+<tr id="i17">
+ <td class="c-no" data-l="項次"><span class="no">17</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">Tournament：賽事主辦單位、組織層級</p><p class="is"><span class="k">問題</span><code>Organization.org_level</code> 採用選手層級之代碼表，BWF 主辦之巡迴賽只能填 ELITE；奧運、亞運之主辦單位是跨運動的奧會，也一樣填 ELITE 嗎？（羽球之比賽水準由賽事等級決定，<code>tier</code>、<code>tier_sublevel</code> 已記錄）</p></td>
+ <td class="c-re" data-l="回覆說明"><p>本團隊擬議如下，請中心確認：</p>
+<p>同意中心之分析。比賽水準是賽事之屬性，已由 <code>tier</code>／<code>tier_sublevel</code> 記錄；要求組織填一個選手層級，對國際總會與綜合性運動組織並無意義。</p>
+<ul>
+<li><code>Organization.org_level</code> 由條件式必填改為選填，附註明定：本欄僅供組織清單篩選，賽事層級以賽事實體為準（羽球 <code>tier</code>／<code>tier_sublevel</code>、棒球 <code>tournament_level</code>）；國際總會、綜合性運動組織（如國際奧會、亞洲奧林匹克理事會）等不限單一層級者留空。</li>
+<li>本欄屬第一部共通欄位，棒球同步（棒球篇原已載明賽事層級之權威來源為賽事）。</li>
+<li>奧運、亞運之主辦單位照實登錄為該組織，<code>org_level</code> 留空。</li>
+</ul></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag prop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>擬議・請確認</span><p class="wh"><span class="k">修訂位置</span>第一部 7.2 Organization；第二部、第三部 Organization.org_level</p><p class="syncnote">涉及第一部共通規範或棒球篇，兩運動同步修正</p></td>
+</tr>
+<tr id="i18">
+ <td class="c-no" data-l="項次"><span class="no">18</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">Tournament：賽事等級代碼不夠細</p><p class="is"><span class="k">問題</span>奧運、年終總決賽、洲際錦標賽只能填 OTHER／NA；國際挑戰賽、國際系列賽、未來系列賽沒有細部分級，填得進去但分不出來。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>本團隊擬議如下，請中心確認。依 BWF 現行賽事分級（Grade 1 BWF 主要賽事；Grade 2 世界巡迴賽 Level 1–6；Grade 3 洲際層級之國際挑戰賽、國際系列賽、未來系列賽）補齊：</p>
+<ol>
+<li><code>tier</code>：<code>BWF_CHAMPIONSHIP</code> 明定為 Grade 1 主要賽事（世界錦標賽、湯姆斯盃、尤伯盃、蘇迪曼盃、世界青少年及壯年錦標賽等）；<code>BWF_INTERNATIONAL</code> 明定為 Grade 3 洲際層級；新增 <code>CONTINENTAL_CHAMPIONSHIP</code>（洲際錦標賽，如亞洲羽球錦標賽）、<code>MULTI_SPORT_GAMES</code>（綜合性運動會之羽球項目，如奧運、亞運）。</li>
+<li><code>tier_sublevel</code>（CL-B07）：新增 <code>WORLD_TOUR_FINALS</code>（Level 1 年終總決賽）、<code>INTERNATIONAL_CHALLENGE</code>、<code>INTERNATIONAL_SERIES</code>、<code>FUTURE_SERIES</code>。</li>
+</ol>
+<p>例：奧運羽球賽填 <code>MULTI_SPORT_GAMES</code>／<code>NA</code>；年終總決賽填 <code>BWF_WORLD_TOUR</code>／<code>WORLD_TOUR_FINALS</code>。示範資料 ShuttleSet 之年終總決賽 8 場、蘇迪曼盃 2 場即可正確登錄。</p></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag prop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>擬議・請確認</span><p class="wh"><span class="k">修訂位置</span>第三部 Tournament.tier、CL-B07</p></td>
+</tr>
+<tr id="i19">
+ <td class="c-no" data-l="項次"><span class="no">19</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">Person：選手的層級</p><p class="is"><span class="k">問題</span>羽球沒有職業聯盟，台灣企業隊選手常即全職頂尖選手，國家隊也多來自企業隊，ELITE 與 AMT 分不開；國家隊名單每年在變，但此欄只有一個值、沒有起訖日期。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>本團隊擬議如下，請中心確認：</p>
+<ol>
+<li><b>國家代表隊以名冊記錄</b>：代表隊身分逐年變動，屬期間性之隸屬，以第 4 項新增之名冊記錄——代表隊以組織登錄（組織類型增列 <code>NATIONAL_TEAM</code>「國家代表隊」，兩運動共用），逐年或逐次名單一筆並載明起訖日期。同一選手同時有企業隊與代表隊兩筆名冊紀錄；某場比賽時是否為國手，以比賽日期對照名冊即可查得。</li>
+<li><b>選手層級之定位</b>：<code>player_level</code> 為描述性之現況欄位（如同棒球 <code>primary_position</code>），特定時點之身分以名冊及 <code>Match.event_category</code>（參賽組別）為準。</li>
+<li><b>CL-B01 定義修正</b>：<code>ELITE</code> 由「國家代表隊等級」改為「頂尖競技：國家代表隊選手，及以競技為主要職業之企業隊或職業選手」；<code>AMT</code> 改為「業餘：非以競技為主要職業之成人選手」。企業隊全職選手登錄為 <code>ELITE</code>，不因我國羽球無職業聯盟而無從區分。</li>
+</ol></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag prop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>擬議・請確認</span><p class="wh"><span class="k">修訂位置</span>第三部 Person.player_level、CL-B01、Roster；第一部 7.2 Organization.org_type（棒球 CL-019 同步）</p><p class="syncnote">涉及第一部共通規範或棒球篇，兩運動同步修正</p></td>
+</tr>
+<tr id="i20">
+ <td class="c-no" data-l="項次"><span class="no">20</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">比賽時長算法</p><p class="is"><span class="k">問題</span>是否扣掉局間休息、暫停，或為開賽到結束之總時間（含中斷）；目前沒有結束時間欄，「起訖差值」算不出來。</p><p class="sg"><span class="k">建議</span>說明是否要扣掉中斷；若總時間即可，須調整附註。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>本團隊擬議如下，請中心確認：</p>
+<ol>
+<li><code>duration_min</code> 定義為「自第一球發球起，至最後一球成為死球止之經過時間，含局間休息、局中間歇與暫停」，不扣除中斷。理由：扣除中斷須逐段記錄中斷起訖，多數來源無此資料；經過時間則可由計分系統或影片直接取得，各來源之口徑方能一致。比賽中止而於他日續賽者，不計中止期間。</li>
+<li>Match 增列 <code>end_time</code>（結束時間，選填）；與 <code>start_time</code> 併填時，<code>duration_min</code> 應等於兩者之差（未跨日續賽者）。</li>
+<li>附註原「實際時長與起訖差值不同」之敘述刪除，改為上述定義。</li>
+</ol></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag prop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>擬議・請確認</span><p class="wh"><span class="k">修訂位置</span>第三部 Match.duration_min、end_time</p></td>
+</tr>
+<tr id="i21">
+ <td class="c-no" data-l="項次"><span class="no">21</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">Rally 重發球與回合序號</p><p class="is"><span class="k">問題</span>沒有寫重發球算不算一個回合、序號能不能跳號；若不記重發球，序號等於雙方得分相加，被排除的回合會跳號。</p><p class="sg"><span class="k">建議</span>說明重發球是否計入、序號能否跳號。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>本團隊擬議如下，請中心確認：</p>
+<ol>
+<li><b>重發球計為一個回合</b>：依 BWF 定義，回合為「自發球起至球成為死球止之一次或多次擊球」，宣告重發球時球即成為死球（Law 15），而該段擊球確已發生。故登錄為一筆 Rally，<code>win_reason</code> 填 <code>LET</code>，比分不變（Law 14.3）。來源未記錄重發球者，不需補列。</li>
+<li><b>序號連續、不跳號</b>：<code>rally_seq</code> 為本局（訓練為本課次）內回合之發生順序，自 1 起連續編號；品質不佳之回合以品質標記標示（第 22 項），不刪除、不重新編號。</li>
+<li><b>缺漏之檢核</b>：有重發球時，序號會大於雙方得分之和；檢核回合有無缺漏，改以「回合結束後比分逐回合增加 1 分（重發球不變）」判斷。</li>
+</ol>
+<div class="ev"><b>示範資料</b>　ShuttleSet 未記錄重發球，3,683 回合之序號均等於雙方得分之和。</div></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag prop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>擬議・請確認</span><p class="wh"><span class="k">修訂位置</span>第三部 Rally.rally_seq；CL-B03 LET</p></td>
+</tr>
+<tr id="i22">
+ <td class="c-no" data-l="項次"><span class="no">22</span></td>
+ <td class="c-is" data-l="運科中心意見"><p class="ti">Rally：資料品質標記</p><p class="is"><span class="k">問題</span>Rally 與 Shot 沒有資料品質或排除標記；人工標註時判定畫面不完整或有瑕疵之回合、擊球，沒有欄位能標示，只能整筆不交或照常交。</p><p class="sg"><span class="k">建議</span>各加選填之品質標記；不加的話要約定排除或留空。</p></td>
+ <td class="c-re" data-l="回覆說明"><p>依建議辦理。Rally 與 Shot 各增列 <code>quality_status</code>（選填）：<code>NORMAL</code>（正常）、<code>PARTIAL</code>（部分欄位無法判定，如畫面遮擋、鏡頭切換）、<code>ABNORMAL</code>（標註存疑，建議排除分析）；值域與棒球 <code>GameDataSource.cleaning_status</code> 一致。</p>
+<p>標記之回合與擊球仍應提交，不得整筆不交；統計分析預設排除 <code>ABNORMAL</code>。</p>
+<div class="ev"><b>示範資料佐證</b>　ShuttleSet 釋出檔原有瑕疵標記（flaw）1,443 拍、涉及 1,268 回合，其研究團隊於模型訓練前即據以排除回合；本標準增列後即可完整承接此一資訊。</div></td>
+ <td class="c-ha" data-l="處理／修訂位置"><span class="tag ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>依建議辦理</span><p class="wh"><span class="k">修訂位置</span>第三部 Rally、Shot</p></td>
+</tr>
+</tbody></table></div>
+</section>
+
+<section id="s4">
+ <h2>四、本團隊另行檢視一併修正<span class="ct">5 處</span></h2>
+ <p class="intro">處理上述意見時，本團隊一併檢視相關條文，發現下列既有缺失，並提出修正方式。</p>
+ <div class="tw"><table class="rt stack self-t">
+ <colgroup><col class="w-no"><col><col class="w-wh"></colgroup>
+ <thead><tr><th>項次</th><th>檢視發現與修正</th><th>修訂位置</th></tr></thead>
+ <tbody><tr><td class="c-no" data-l="項次"><span class="no g">1</span></td><td data-l="檢視發現"><p class="ti">CL-B03 之 NET 條文依據錯置</p><p class="tx"><code>NET</code> 同時引用 Law 13.3.2（球未越過球網）與 13.4.1（選手觸網）；後者屬選手犯規，改歸新增之 <code>FAULT</code>（見第 7 項）。</p></td><td data-l="修訂位置"><span class="tag self"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>一併修正</span><p class="wh">第三部 CL-B03</p></td></tr><tr><td class="c-no" data-l="項次"><span class="no g">2</span></td><td data-l="檢視發現"><p class="ti">第一部 VideoAsset 共通欄位與棒球篇不一致</p><p class="tx">第一部 7.2 列機位為 <code>camera_angle</code>（列舉）、取用權限 <code>access_level</code>（必填）；棒球篇則為 <code>camera_view</code>（字串）且未設取用權限，設計說明提及解析度卻無對應欄位。配合第 5 項統一為：<code>camera_view</code>（值域由各運動篇訂定）、<code>access_level</code>（<code>PUBLIC</code> 得公開／<code>RESTRICTED</code> 限經授權者取用，必填）、幀率與解析度（選填）。</p></td><td data-l="修訂位置"><span class="tag self"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>一併修正</span><p class="wh">第一部 7.2；第二部、第三部 VideoAsset</p></td></tr><tr><td class="c-no" data-l="項次"><span class="no g">3</span></td><td data-l="檢視發現"><p class="ti">示範應用改善建議之更正</p><p class="tx">品質回饋對國際選手提出「請補中文譯名」之建議，與第 1 項原則牴觸，改為「請提供官方英文姓名」。</p></td><td data-l="修訂位置"><span class="tag self"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>一併修正</span><p class="wh">示範應用：資料品質檢核回饋</p></td></tr><tr><td class="c-no" data-l="項次"><span class="no g">4</span></td><td data-l="檢視發現"><p class="ti">局分上限附註用語</p><p class="tx"><code>MatchGame</code> 局分附註之「讀秒制 30 分封頂」用語不精確，改依 BWF Law 7.5 敘明「29 平時先得第 30 分者勝」，並依第 13 項改為依賽制。</p></td><td data-l="修訂位置"><span class="tag self"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>一併修正</span><p class="wh">第三部 MatchGame</p></td></tr><tr><td class="c-no" data-l="項次"><span class="no g">5</span></td><td data-l="檢視發現"><p class="ti">改版前之交互引用</p><p class="tx">羽球 <code>Match.start_time</code>、<code>Session.start_time</code> 與棒球 <code>GameSegment.actual_start_time</code> 之附註，仍引用改版前之「§1 適用範圍『時間與時區』」，改指第一部 9.4（日期與時間）；棒球 <code>AthleteMetric.sprint_60yd_sec</code> 之「§1 單位政策」改指第一部 6.6。</p></td><td data-l="修訂位置"><span class="tag self"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>一併修正</span><p class="wh">第二部、第三部資料典附註</p></td></tr></tbody></table></div>
+</section>
+
+<section id="s5">
+ <h2>五、異動彙整</h2>
+ <p class="intro">依規範書之三部整理本次修正之範圍；羽球篇新增 2 個實體（名冊、影像檔）及 4 張代碼表。</p>
+ <div class="tw"><table class="ch stack">
+ <colgroup><col class="w-obj"><col><col class="w-ref"></colgroup>
+ <thead><tr><th>對象</th><th>異動內容</th><th>對應項次</th></tr></thead>
+ <tbody><tr class="grp"><th colspan="3" scope="colgroup">第一部　共通規範</th></tr><tr><td class="obj" data-l="對象">6.5、9.9 識別碼</td><td data-l="異動內容">補充上傳時之識別碼規則、業務碼「TW」之意義、同一人判定原則</td><td class="ref" data-l="對應項次">16</td></tr><tr><td class="obj" data-l="對象">7.2 Person</td><td data-l="異動內容"><code>full_name_zh</code> 改條件式必填；新增 <code>full_name_en</code></td><td class="ref" data-l="對應項次">1</td></tr><tr><td class="obj" data-l="對象">7.2 Organization</td><td data-l="異動內容"><code>org_name</code> 定義與長度；<code>org_level</code> 改選填；<code>org_type</code> 增列 <code>NATIONAL_TEAM</code></td><td class="ref" data-l="對應項次">1、17、19</td></tr><tr><td class="obj" data-l="對象">7.2 Venue</td><td data-l="異動內容"><code>venue_name</code> 定義與長度；<code>city_code</code> 改條件式必填；新增 <code>country_code</code>、<code>city_name</code></td><td class="ref" data-l="對應項次">1</td></tr><tr><td class="obj" data-l="對象">7.2 Tournament</td><td data-l="異動內容"><code>tournament_name</code> 定義與長度</td><td class="ref" data-l="對應項次">1</td></tr><tr><td class="obj" data-l="對象">7.2 DataProvider</td><td data-l="異動內容"><code>provider_type</code> 增列 <code>VIDEO_ANNOTATION</code></td><td class="ref" data-l="對應項次">2</td></tr><tr><td class="obj" data-l="對象">7.2 VideoAsset</td><td data-l="異動內容">機位、取用權限、幀率、解析度對齊</td><td class="ref" data-l="對應項次">5</td></tr><tr class="grp"><th colspan="3" scope="colgroup">第二部　棒球</th></tr><tr><td class="obj" data-l="對象">Person、Organization、Venue、Tournament、DataProvider</td><td data-l="異動內容">同第一部</td><td class="ref" data-l="對應項次">1、2、17</td></tr><tr><td class="obj" data-l="對象">Roster</td><td data-l="異動內容">新增 <code>end_date</code></td><td class="ref" data-l="對應項次">4</td></tr><tr><td class="obj" data-l="對象">VideoAsset</td><td data-l="異動內容">新增 <code>frame_rate_fps</code>、<code>frame_width_px</code>、<code>frame_height_px</code>、<code>access_level</code></td><td class="ref" data-l="對應項次">5</td></tr><tr><td class="obj" data-l="對象">CL-019 組織性質</td><td data-l="異動內容">增列 <code>NATIONAL_TEAM</code></td><td class="ref" data-l="對應項次">19</td></tr><tr><td class="obj" data-l="對象">GameSegment、AthleteMetric</td><td data-l="異動內容">附註交互引用更正</td><td class="ref" data-l="對應項次">—</td></tr><tr class="grp"><th colspan="3" scope="colgroup">第三部　羽球</th></tr><tr><td class="obj" data-l="對象">1.4、1.5</td><td data-l="異動內容">座標系整場固定、軸向與右手座標系之宣告、換算方式、座標檢核規則 2 項；雙打接球方之判定</td><td class="ref" data-l="對應項次">9、11</td></tr><tr><td class="obj" data-l="對象">2 特性分析</td><td data-l="異動內容">增補：計分制須逐場宣告、球種兩層分類、影格以整場原始影片為準</td><td class="ref" data-l="對應項次">5、13、15</td></tr><tr><td class="obj" data-l="對象">Roster（新增實體）</td><td data-l="異動內容"><code>person_id</code>、<code>org_id</code>、<code>effective_date</code>、<code>end_date</code></td><td class="ref" data-l="對應項次">4、19</td></tr><tr><td class="obj" data-l="對象">VideoAsset（新增實體）</td><td data-l="異動內容">一支影片一筆：機位、儲存位址、幀率、解析度、取用權限等</td><td class="ref" data-l="對應項次">5</td></tr><tr><td class="obj" data-l="對象">Person</td><td data-l="異動內容"><code>full_name_zh</code> 改條件式必填；新增 <code>full_name_en</code>、<code>height_cm</code>、<code>bwf_player_id</code>；刪除 <code>org_id</code></td><td class="ref" data-l="對應項次">1、4、8、16</td></tr><tr><td class="obj" data-l="對象">Organization、Venue、Tournament、DataProvider</td><td data-l="異動內容">同第一部；<code>Tournament.tier</code> 增列代碼</td><td class="ref" data-l="對應項次">1、2、17、18</td></tr><tr><td class="obj" data-l="對象">Pair</td><td data-l="異動內容">唯一性與甲乙順序</td><td class="ref" data-l="對應項次">12</td></tr><tr><td class="obj" data-l="對象">Match</td><td data-l="異動內容">新增 <code>scoring_system</code>、<code>provider_id</code>、<code>end_time</code>；<code>duration_min</code> 定義</td><td class="ref" data-l="對應項次">13、14、20</td></tr><tr><td class="obj" data-l="對象">MatchGame</td><td data-l="異動內容">局分上限依賽制</td><td class="ref" data-l="對應項次">13</td></tr><tr><td class="obj" data-l="對象">Rally</td><td data-l="異動內容">比分定義與上限、序號規則；新增 <code>end_frame_no</code>、<code>win_reason_detail</code>、<code>quality_status</code></td><td class="ref" data-l="對應項次">3、6、7、21、22</td></tr><tr><td class="obj" data-l="對象">Shot</td><td data-l="異動內容">新增 <code>video_id</code>、<code>shot_category</code>、<code>quality_status</code> 及雙打搭檔位置 4 欄；刪除 <code>video_uri</code>；座標值域放寬；<code>error_type</code> 增列 <code>FAULT</code></td><td class="ref" data-l="對應項次">5、7、10、11、14、15、22</td></tr><tr><td class="obj" data-l="對象">代碼表</td><td data-l="異動內容">修訂 CL-B01、CL-B02、CL-B03、CL-B07；新增賽制、球種大類、機位、回合結束原因細分 4 張</td><td class="ref" data-l="對應項次">7、13、15、18、19</td></tr><tr><td class="obj" data-l="對象">3 詮釋資料表、4 ERD</td><td data-l="異動內容">實體與欄位數、ERD 同步更新</td><td class="ref" data-l="對應項次">—</td></tr></tbody></table></div>
+</section>
+
+<section id="s6">
+ <h2>六、請中心確認事項</h2>
+ <p class="intro">下列擬議事項，請中心確認或指示調整方向：</p>
+ <ol class="cf"><li><span>座標系整場固定、原點維持球網中點，及新增 2 項座標檢核規則</span><a class="ref" href="#i9">第 9 項</a></li><li><span>座標值域放寬至邊線外 3 公尺；超出者保留原值並列入複核</span><a class="ref" href="#i10">第 10 項</a></li><li><span>雙打四人站位之 4 個欄位與接球方之判定</span><a class="ref" href="#i11">第 11 項</a></li><li><span>球種大類之劃分：請提供現行標註所用之粗分類清單</span><a class="ref" href="#i15">第 15 項</a></li><li><span>識別碼規則，並請一併裁示待決事項②③</span><a class="ref" href="#i16">第 16 項</a></li><li><span>組織層級改為選填</span><a class="ref" href="#i17">第 17 項</a></li><li><span>賽事等級代碼之增補</span><a class="ref" href="#i18">第 18 項</a></li><li><span>選手層級之新定義，及國家代表隊以名冊記錄</span><a class="ref" href="#i19">第 19 項</a></li><li><span>比賽時長之定義與新增結束時間</span><a class="ref" href="#i20">第 20 項</a></li><li><span>重發球計入回合、序號連續不跳號</span><a class="ref" href="#i21">第 21 項</a></li></ol>
+ <ol class="refs">
+  <li>BWF Statutes Section 4.1, Laws of Badminton（In force 26/04/2025, Version 5.0）：Definitions、Law 7（計分）、Law 8（換邊）、Law 10–11（發球區與擊球位置）、Law 12（發球區錯誤）、Law 13（犯規）、Law 14（重發球）、Law 15（死球）。</li>
+  <li>BWF 第 87 屆會員大會（2026 年 4 月 25 日）通過 3×15 計分制，2027 年 1 月 4 日生效；3×21 保留為替代計分制。</li>
+  <li>BWF 國際賽事分級：Grade 1 BWF 主要賽事、Grade 2 HSBC BWF World Tour（Level 1–6）、Grade 3 洲際層級。</li>
+  <li>Wang et al., ShuttleSet: A Human-Annotated Stroke-Level Singles Dataset for Badminton Tactical Analysis（KDD 2023，arXiv:2306.04948）及其釋出資料。</li>
+ </ol>
+</section>
+
+<section id="ax1" class="annex">
+ <svg class="mkdefs" width="0" height="0" aria-hidden="true" focusable="false"><defs><marker id="mk-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="mk-acc" d="M1 1L9 5L1 9z"/></marker><marker id="mk-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="mk-gold" d="M1 1L9 5L1 9z"/></marker></defs></svg>
+ <h2>附件一　第 9 項　座標軸方向之說明<span class="ct">情境與圖例</span></h2>
+ <p class="lead"><b>結論：</b>座標系整場固定，以甲方第一局所在半場為 Y 負向；原點維持球網中點；另以兩項依羽球規則判定之檢核，防止座標整體轉錯。顯示時再轉換為個別選手之視角，標準層一律以固定座標儲存。以下依序說明理由、情境與示範資料之實測結果。</p>
+
+ <h3>一、現行條文的問題：座標軸隨選手轉向</h3>
+ <p class="tx2">現行第三部 1.4 以「面向對手場區」界定 X、Y 軸之方向，但未指明以哪一方為準。若以選手為準，選手每局換邊，座標軸就跟著轉 180 度：同一個位置，兩局記成不同的座標；同一組座標，兩局指的是不同的位置。</p>
+ <div class="box scn"><span class="k">情境</span>（示意）周天成為甲方，第一局在下半場。場上同一個位置 P，第一局記為 (1.50, 4.50)。第二局換邊後，座標軸跟著周天成轉向，同一個 P 變成 (−1.50, −4.50)；而第二局的 (1.50, 4.50)，指的是對角的另一個位置。資料若未逐拍記明採用哪一局之方向，熱力圖就會疊錯，不同來源之資料也無法合併。</div>
+ <figure class="fig"><div class="cmp"><div><p class="gh2">現行條文：軸向以「面向對手場區」界定，隨選手換邊轉向</p><div class="pn"><div><svg class="sv" viewBox="0 0 260 286" role="img"><title>第一局：現行條文</title><desc>周天成位於下半場；場上同一位置 P 記為 (1.50, 4.50)。</desc><rect class="cf" x="81.2" y="38.0" width="97.6" height="214.4"/><rect class="tint" x="81.2" y="145.2" width="97.6" height="107.2"/><line class="ln" x1="88.6" y1="38.0" x2="88.6" y2="252.4"/><line class="ln" x1="171.4" y1="38.0" x2="171.4" y2="252.4"/><line class="ln" x1="81.2" y1="50.2" x2="178.8" y2="50.2"/><line class="ln" x1="81.2" y1="240.2" x2="178.8" y2="240.2"/><line class="ln" x1="81.2" y1="113.5" x2="178.8" y2="113.5"/><line class="ln" x1="81.2" y1="176.9" x2="178.8" y2="176.9"/><line class="ln" x1="130.0" y1="113.5" x2="130.0" y2="38.0"/><line class="ln" x1="130.0" y1="176.9" x2="130.0" y2="252.4"/><rect class="cb" x="81.2" y="38.0" width="97.6" height="214.4"/><line class="net" x1="81.2" y1="145.2" x2="178.8" y2="145.2"/><circle class="post" cx="81.2" cy="145.2" r="2.6"/><circle class="post" cx="178.8" cy="145.2" r="2.6"/><line class="ax" x1="130.0" y1="145.2" x2="156.0" y2="145.2" marker-end="url(#mk-acc)"/><line class="ax" x1="130.0" y1="145.2" x2="130.0" y2="119.2" marker-end="url(#mk-acc)"/><circle class="org" cx="130.0" cy="145.2" r="3.6"/><text class="axt" x="149.0" y="160.2" text-anchor="middle">X</text><text class="axt" x="139.0" y="136.2" text-anchor="start">Y</text><circle class="pt" cx="154.0" cy="73.2" r="4.6"/><text class="ptt" x="161.0" y="77.7" text-anchor="start">P</text><text class="lbt" x="130.0" y="26.0" text-anchor="middle">乙方（對手）</text><text class="lbt" x="130.0" y="276.0" text-anchor="middle">甲方（周天成）</text></svg><p class="cap">第一局｜P＝<code>(1.50, 4.50)</code></p></div><div><svg class="sv" viewBox="0 0 260 286" role="img"><title>第二局：現行條文</title><desc>周天成位於上半場；場上同一位置 P 記為 (−1.50, −4.50)。</desc><rect class="cf" x="81.2" y="38.0" width="97.6" height="214.4"/><rect class="tint" x="81.2" y="38.0" width="97.6" height="107.2"/><line class="ln" x1="88.6" y1="38.0" x2="88.6" y2="252.4"/><line class="ln" x1="171.4" y1="38.0" x2="171.4" y2="252.4"/><line class="ln" x1="81.2" y1="50.2" x2="178.8" y2="50.2"/><line class="ln" x1="81.2" y1="240.2" x2="178.8" y2="240.2"/><line class="ln" x1="81.2" y1="113.5" x2="178.8" y2="113.5"/><line class="ln" x1="81.2" y1="176.9" x2="178.8" y2="176.9"/><line class="ln" x1="130.0" y1="113.5" x2="130.0" y2="38.0"/><line class="ln" x1="130.0" y1="176.9" x2="130.0" y2="252.4"/><rect class="cb" x="81.2" y="38.0" width="97.6" height="214.4"/><line class="net" x1="81.2" y1="145.2" x2="178.8" y2="145.2"/><circle class="post" cx="81.2" cy="145.2" r="2.6"/><circle class="post" cx="178.8" cy="145.2" r="2.6"/><line class="ax" x1="130.0" y1="145.2" x2="104.0" y2="145.2" marker-end="url(#mk-acc)"/><line class="ax" x1="130.0" y1="145.2" x2="130.0" y2="171.2" marker-end="url(#mk-acc)"/><circle class="org" cx="130.0" cy="145.2" r="3.6"/><text class="axt" x="111.0" y="160.2" text-anchor="middle">X</text><text class="axt" x="139.0" y="162.2" text-anchor="start">Y</text><circle class="pt" cx="154.0" cy="73.2" r="4.6"/><text class="ptt" x="161.0" y="77.7" text-anchor="start">P</text><text class="lbt" x="130.0" y="26.0" text-anchor="middle">甲方（周天成）</text><text class="lbt" x="130.0" y="276.0" text-anchor="middle">乙方（對手）</text></svg><p class="cap">第二局｜軸向隨周天成轉向，同一個 P 變成 <code>(−1.50, −4.50)</code><br><span class="bad">同一位置，兩局座標不同</span></p></div></div></div><div><p class="gh2">修正後：座標系整場固定，以甲方第一局所在半場為 Y 負向</p><div class="pn"><div><svg class="sv" viewBox="0 0 260 286" role="img"><title>第一局：修正後</title><desc>周天成位於下半場；場上同一位置 P 記為 (1.50, 4.50)。</desc><rect class="cf" x="81.2" y="38.0" width="97.6" height="214.4"/><rect class="tint" x="81.2" y="145.2" width="97.6" height="107.2"/><line class="ln" x1="88.6" y1="38.0" x2="88.6" y2="252.4"/><line class="ln" x1="171.4" y1="38.0" x2="171.4" y2="252.4"/><line class="ln" x1="81.2" y1="50.2" x2="178.8" y2="50.2"/><line class="ln" x1="81.2" y1="240.2" x2="178.8" y2="240.2"/><line class="ln" x1="81.2" y1="113.5" x2="178.8" y2="113.5"/><line class="ln" x1="81.2" y1="176.9" x2="178.8" y2="176.9"/><line class="ln" x1="130.0" y1="113.5" x2="130.0" y2="38.0"/><line class="ln" x1="130.0" y1="176.9" x2="130.0" y2="252.4"/><rect class="cb" x="81.2" y="38.0" width="97.6" height="214.4"/><line class="net" x1="81.2" y1="145.2" x2="178.8" y2="145.2"/><circle class="post" cx="81.2" cy="145.2" r="2.6"/><circle class="post" cx="178.8" cy="145.2" r="2.6"/><line class="ax" x1="130.0" y1="145.2" x2="156.0" y2="145.2" marker-end="url(#mk-acc)"/><line class="ax" x1="130.0" y1="145.2" x2="130.0" y2="119.2" marker-end="url(#mk-acc)"/><circle class="org" cx="130.0" cy="145.2" r="3.6"/><text class="axt" x="149.0" y="160.2" text-anchor="middle">X</text><text class="axt" x="139.0" y="136.2" text-anchor="start">Y</text><circle class="pt" cx="154.0" cy="73.2" r="4.6"/><text class="ptt" x="161.0" y="77.7" text-anchor="start">P</text><text class="lbt" x="130.0" y="26.0" text-anchor="middle">乙方（對手）</text><text class="lbt" x="130.0" y="276.0" text-anchor="middle">甲方（周天成）</text></svg><p class="cap">第一局｜P＝<code>(1.50, 4.50)</code></p></div><div><svg class="sv" viewBox="0 0 260 286" role="img"><title>第二局：修正後</title><desc>周天成位於上半場；場上同一位置 P 記為 (1.50, 4.50)。</desc><rect class="cf" x="81.2" y="38.0" width="97.6" height="214.4"/><rect class="tint" x="81.2" y="38.0" width="97.6" height="107.2"/><line class="ln" x1="88.6" y1="38.0" x2="88.6" y2="252.4"/><line class="ln" x1="171.4" y1="38.0" x2="171.4" y2="252.4"/><line class="ln" x1="81.2" y1="50.2" x2="178.8" y2="50.2"/><line class="ln" x1="81.2" y1="240.2" x2="178.8" y2="240.2"/><line class="ln" x1="81.2" y1="113.5" x2="178.8" y2="113.5"/><line class="ln" x1="81.2" y1="176.9" x2="178.8" y2="176.9"/><line class="ln" x1="130.0" y1="113.5" x2="130.0" y2="38.0"/><line class="ln" x1="130.0" y1="176.9" x2="130.0" y2="252.4"/><rect class="cb" x="81.2" y="38.0" width="97.6" height="214.4"/><line class="net" x1="81.2" y1="145.2" x2="178.8" y2="145.2"/><circle class="post" cx="81.2" cy="145.2" r="2.6"/><circle class="post" cx="178.8" cy="145.2" r="2.6"/><line class="ax" x1="130.0" y1="145.2" x2="156.0" y2="145.2" marker-end="url(#mk-acc)"/><line class="ax" x1="130.0" y1="145.2" x2="130.0" y2="119.2" marker-end="url(#mk-acc)"/><circle class="org" cx="130.0" cy="145.2" r="3.6"/><text class="axt" x="149.0" y="160.2" text-anchor="middle">X</text><text class="axt" x="139.0" y="136.2" text-anchor="start">Y</text><circle class="pt" cx="154.0" cy="73.2" r="4.6"/><text class="ptt" x="161.0" y="77.7" text-anchor="start">P</text><text class="lbt" x="130.0" y="26.0" text-anchor="middle">甲方（周天成）</text><text class="lbt" x="130.0" y="276.0" text-anchor="middle">乙方（對手）</text></svg><p class="cap">第二局｜軸向不變，P 仍為 <code>(1.50, 4.50)</code><br><span class="good">一個位置，整場只有一組座標</span></p></div></div></div></div><figcaption><b>圖 1</b>同一位置 P 在兩種定義下之座標（示意）。淺藍色為周天成所在半場；藍色箭頭為座標軸方向。</figcaption></figure>
+ <p class="tx2">修正後，座標系整場固定，P 在兩局都是 (1.50, 4.50)。場上一個位置，整場只對應一組座標；換邊只改變選手站在哪一半場，不改變座標系。</p>
+
+ <h3>二、修正後之座標系定義</h3>
+ <div class="two">
+  <figure class="fig"><svg class="sv" viewBox="0 0 300 362" role="img"><title>修正後之座標系</title><desc>原點在場地中心；X 軸為甲方面向球網之右手方向，Y 軸指向乙方半場；虛線框為值域。</desc><rect class="buf" x="65.3" y="50.2" width="169.4" height="271.6"/><rect class="cf" x="107.3" y="92.2" width="85.4" height="187.6"/><rect class="tint" x="107.3" y="186.0" width="85.4" height="93.8"/><line class="ln" x1="113.7" y1="92.2" x2="113.7" y2="279.8"/><line class="ln" x1="186.3" y1="92.2" x2="186.3" y2="279.8"/><line class="ln" x1="107.3" y1="102.8" x2="192.7" y2="102.8"/><line class="ln" x1="107.3" y1="269.2" x2="192.7" y2="269.2"/><line class="ln" x1="107.3" y1="158.3" x2="192.7" y2="158.3"/><line class="ln" x1="107.3" y1="213.7" x2="192.7" y2="213.7"/><line class="ln" x1="150.0" y1="158.3" x2="150.0" y2="92.2"/><line class="ln" x1="150.0" y1="213.7" x2="150.0" y2="279.8"/><rect class="cb" x="107.3" y="92.2" width="85.4" height="187.6"/><line class="net" x1="107.3" y1="186.0" x2="192.7" y2="186.0"/><circle class="post" cx="107.3" cy="186.0" r="2.6"/><circle class="post" cx="192.7" cy="186.0" r="2.6"/><line class="ax" x1="150.0" y1="186.0" x2="180.0" y2="186.0" marker-end="url(#mk-acc)"/><line class="ax" x1="150.0" y1="186.0" x2="150.0" y2="156.0" marker-end="url(#mk-acc)"/><circle class="org" cx="150.0" cy="186.0" r="3.6"/><text class="axt" x="169.0" y="201.0" text-anchor="middle">X</text><text class="axt" x="159.0" y="177.0" text-anchor="start">Y</text><circle class="pt" cx="171.0" cy="123.0" r="4.6"/><text class="ptt" x="178.0" y="127.5" text-anchor="start">P</text><text x="142.0" y="202.0" text-anchor="end">原點</text><text x="70.3" y="66.2" class="sm">值域</text><text class="lbt" x="150.0" y="38.0" text-anchor="middle">乙方（第一局）</text><text class="lbt" x="150.0" y="350.0" text-anchor="middle">甲方（第一局）</text></svg><figcaption><b>圖 2</b>修正後之座標系。淺藍色為甲方第一局所在半場，虛線框為值域（邊線外 3 公尺）。例：P 點記為 <code>landing_x_m＝1.50</code>、<code>landing_y_m＝4.50</code>。</figcaption></figure>
+  <div><div class="tsc"><table class="gt df"><tbody><tr><th scope="row">原點</th><td>球網與中線交點於地面之投影（場地中心）</td></tr><tr><th scope="row">Y 軸</th><td>沿邊線方向；甲方第一局所在半場為負、乙方為正；球網位於 Y＝0</td></tr><tr><th scope="row">X 軸</th><td>沿球網方向；站在甲方半場面向球網時之右手方向為正</td></tr><tr><th scope="row">高度</th><td>如有記錄，以地面為零、向上為正</td></tr><tr><th scope="row">座標系</th><td>右手座標系；單位公尺；整場固定，不隨換邊改變</td></tr><tr><th scope="row">界內範圍</th><td>X：雙打 −3.05–3.05、單打 −2.59–2.59；Y：−6.70–6.70</td></tr><tr><th scope="row">值域</th><td>X −6.05–6.05、Y −9.70–9.70（含邊線外 3 公尺，見第 10 項）</td></tr><tr><th scope="row">訓練情境</th><td>以受訓者所在半場為 Y 負向</td></tr></tbody></table></div></div>
+ </div>
+
+ <h3>三、原點：為什麼選球網中點，不選角落或長邊中點</h3>
+ <p class="tx2">中心於討論時提出兩個替代位置：左下角，以及長邊中間（邊線中點，即網柱正下方）。三個位置之間都能互相換算，差別在兩件事：除了原點本身，還要另外講清楚多少事；座標弄錯時，看不看得出來。</p>
+ <div class="two">
+  <figure class="fig"><svg class="sv" viewBox="0 0 300 346" role="img"><title>三種原點之候選點</title><desc>球網中點只有 1 點；長邊中點依側邊及雙打或單打邊線共 4 點；角落依端點、側邊及雙打或單打邊線共 8 點。</desc><rect class="cf" x="95.1" y="38.0" width="109.8" height="241.2"/><line class="ln" x1="103.4" y1="38.0" x2="103.4" y2="279.2"/><line class="ln" x1="196.6" y1="38.0" x2="196.6" y2="279.2"/><line class="ln" x1="95.1" y1="51.7" x2="204.9" y2="51.7"/><line class="ln" x1="95.1" y1="265.5" x2="204.9" y2="265.5"/><line class="ln" x1="95.1" y1="123.0" x2="204.9" y2="123.0"/><line class="ln" x1="95.1" y1="194.2" x2="204.9" y2="194.2"/><line class="ln" x1="150.0" y1="123.0" x2="150.0" y2="38.0"/><line class="ln" x1="150.0" y1="194.2" x2="150.0" y2="279.2"/><rect class="cb" x="95.1" y="38.0" width="109.8" height="241.2"/><line class="net" x1="95.1" y1="158.6" x2="204.9" y2="158.6"/><circle class="cand" cx="95.1" cy="279.2" r="3"/><circle class="cand" cx="95.1" cy="38.0" r="3"/><circle class="cand" cx="103.4" cy="279.2" r="3"/><circle class="cand" cx="103.4" cy="38.0" r="3"/><circle class="cand" cx="196.6" cy="279.2" r="3"/><circle class="cand" cx="196.6" cy="38.0" r="3"/><circle class="cand" cx="204.9" cy="279.2" r="3"/><circle class="cand" cx="204.9" cy="38.0" r="3"/><rect class="cand2" x="91.7" y="155.2" width="6.8" height="6.8"/><rect class="cand2" x="100.0" y="155.2" width="6.8" height="6.8"/><rect class="cand2" x="193.2" y="155.2" width="6.8" height="6.8"/><rect class="cand2" x="201.5" y="155.2" width="6.8" height="6.8"/><circle class="ctr" cx="150.0" cy="158.6" r="5.5"/><text class="lbt" x="160.0" y="150.6" text-anchor="start">中心</text><text class="sm" x="85.1" y="155.6" text-anchor="end">長邊中點</text><text class="sm" x="85.1" y="171.6" text-anchor="end">雙打、單打</text><line class="ldr" x1="99.2" y1="285.2" x2="99.2" y2="303.2"/><text x="99.2" y="317.2" text-anchor="middle" class="sm">角落（雙打、單打）</text><text x="99.2" y="333.2" text-anchor="middle" class="sm">兩點相距 0.46 m</text><text class="lbt" x="150.0" y="26.0" text-anchor="middle">乙方</text><text class="lbt" x="178.8" y="301.2" text-anchor="middle">甲方</text></svg><figcaption><b>圖 3</b>藍點為球網中點（1 點）；橘色方塊為長邊中點之候選點（左右兩側 × 雙打或單打邊線，共 4 點）；紅圈為角落之候選點（4 個角 × 雙打或單打邊線，共 8 點）。同一位置之雙打、單打候選點相距 0.46 公尺。</figcaption></figure>
+  <div class="why">
+   <h4><span class="lg lg-c" aria-hidden="true"></span>球網中點：只有一點，正負號本身就有意義</h4>
+   <p class="tx2">單打與雙打共用同一個中心，從球場哪一端看都是同一點，場地線寬怎麼量也不影響，不必另外約定。Y 的正負號表示在球網哪一側，X 的正負號表示在中線哪一側（左、右發球區），判斷時不必再跟任何數字比較；換成選手視角時，X、Y 同時變號即可。</p>
+   <h4><span class="lg lg-k" aria-hidden="true"></span>角落：要先約定是 8 個點中的哪一個</h4>
+   <p class="tx2">要先講清楚是哪一端、哪一側，以及以雙打或單打邊線為準。約定錯了，例如誤用單打邊線的角，整批資料偏移 0.46 公尺，仍落在場內，看不出錯。判斷半場與發球區都要另外跟 6.70、3.05 比較；換成選手視角時，要以場地中心為軸旋轉，步驟較多。資料整個轉半圈（甲乙兩端認錯）時，數值也不會超出範圍。</p>
+   <h4><span class="lg lg-s" aria-hidden="true"></span>長邊中點：只少一個正負號，前後顛倒仍看不出</h4>
+   <p class="tx2">要先講清楚是哪一側，以及以雙打或單打邊線為準，共 4 個點，約定錯了同樣看不出來。它只消除 X 的正負號，Y 仍有正負，因此前後顛倒或整個轉半圈時，數值都不會超出範圍——中心最在意的「擊球全落在自己這一側」，它一樣看不出來。換成選手視角時，X 用 6.10 減、Y 變號，兩軸做法不同，較容易出錯。</p>
+  </div>
+ </div>
+ <div class="narrow" style="margin-top:16px"><div class="tsc"><table class="gt"><thead><tr><th>比較項目</th><th class="pick">球網中點（擬議）</th><th>長邊中點（網柱正下方）</th><th>角落</th></tr></thead><tbody><tr><th scope="row">原點以外，還要另外講清楚的事</th><td class="pick">無</td><td>哪一側；以雙打或單打邊線為準</td><td>哪一端、哪一側；以雙打或單打邊線為準</td></tr><tr><th scope="row">可能被誤用的點</th><td class="pick">只有 1 點</td><td>4 點</td><td>8 點</td></tr><tr><th scope="row">單打與雙打</th><td class="pick">同一點</td><td>相差 0.46 公尺</td><td>相差 0.46 公尺</td></tr><tr><th scope="row">帶正負號的座標</th><td class="pick">X、Y</td><td>Y</td><td>無（場內）</td></tr><tr><th scope="row">判斷在球網哪一側</th><td class="pick">看 Y 的正負號</td><td>看 Y 的正負號</td><td>與 6.70 比較</td></tr><tr><th scope="row">判斷在中線哪一側（左、右發球區）</th><td class="pick">看 X 的正負號</td><td>與 3.05 比較</td><td>與 3.05 比較</td></tr><tr><th scope="row">換成選手視角</th><td class="pick">X、Y 同時變號</td><td>X 用 6.10 減，Y 變號</td><td>X 用 6.10 減，Y 用 13.40 減</td></tr><tr><th scope="row">座標弄錯時，數值會超出範圍而看得出來</th><td class="pick">都看不出來（以第五節之規則檢查補足）</td><td>只有左右顛倒看得出來</td><td>左右、前後顛倒看得出來；整個轉半圈看不出來</td></tr></tbody></table></div></div>
+ <h4 class="h4b">球網中點的疑慮，以及處理方式</h4>
+ <div class="narrow"><div class="tsc"><table class="gt"><thead><tr><th>疑慮</th><th>處理方式</th></tr></thead><tbody><tr><th scope="row">選手換邊後，座標怎麼辦</th><td>座標系整場固定，以甲方第一局所在半場為準；換邊只改變選手站在哪一半場，不改變座標（第一節）。畫面要讓選定的選手位於下方，由顯示時轉換（第四節）。</td></tr><tr><th scope="row">正負號多，資料整個轉錯時仍在場內、看不出來</th><td>用羽球規則檢查：選手只能在自己這一側擊球，發球站哪一邊由比分決定。示範資料實測，三種轉錯全部抓得到（第五節）。不論原點放在哪裡都需要這項檢查——角落與長邊中點也看不出「整個轉半圈」。</td></tr><tr><th scope="row">3D 軟體習慣以角落為原點</th><td>條文寫明原點與各軸方向（含高度向上）；需要角落座標時，X 加 3.05、Y 加 6.70 即可換算。</td></tr></tbody></table></div></div>
+
+ <h3>四、換邊與選手視角：儲存固定、顯示再轉</h3>
+ <p class="tx2">中心於 11 月 30 日討論時說明之呈現方式——選定一位選手後，畫面一律讓該選手位於下方——由顯示層處理，不影響儲存。</p>
+ <div class="box scn"><span class="k">情境</span>（示意）分析周天成的落點分布。第一局他在下半場，把球打到從他看過去的左後角，儲存為 (−2.20, 5.40)。第二局他換到上半場，又打到從他看過去的左後角，這在固定座標下位於球場另一端，儲存為 (2.20, −5.40)。顯示時，周天成位於 Y 正向半場之資料 X、Y 同時變號，第二局這一拍即顯示為 (−2.20, 5.40)，與第一局疊合在同一位置。</div>
+ <figure class="fig"><div class="pn pn2"><div><svg class="sv" viewBox="0 0 260 286" role="img"><title>儲存：固定座標</title><desc>第一局落點 1 在上方左後角；第二局周天成換到上半場，落點 2 在下方右後角。</desc><rect class="cf" x="81.2" y="38.0" width="97.6" height="214.4"/><line class="ln" x1="88.6" y1="38.0" x2="88.6" y2="252.4"/><line class="ln" x1="171.4" y1="38.0" x2="171.4" y2="252.4"/><line class="ln" x1="81.2" y1="50.2" x2="178.8" y2="50.2"/><line class="ln" x1="81.2" y1="240.2" x2="178.8" y2="240.2"/><line class="ln" x1="81.2" y1="113.5" x2="178.8" y2="113.5"/><line class="ln" x1="81.2" y1="176.9" x2="178.8" y2="176.9"/><line class="ln" x1="130.0" y1="113.5" x2="130.0" y2="38.0"/><line class="ln" x1="130.0" y1="176.9" x2="130.0" y2="252.4"/><rect class="cb" x="81.2" y="38.0" width="97.6" height="214.4"/><line class="net" x1="81.2" y1="145.2" x2="178.8" y2="145.2"/><circle class="post" cx="81.2" cy="145.2" r="2.6"/><circle class="post" cx="178.8" cy="145.2" r="2.6"/><line class="tr1" x1="139.6" y1="206.0" x2="96.5" y2="64.5" marker-end="url(#mk-acc)"/><line class="tr2" x1="120.4" y1="84.4" x2="163.5" y2="225.9" marker-end="url(#mk-gold)"/><circle class="pl" cx="139.6" cy="206.0" r="3.6"/><circle class="pl" cx="120.4" cy="84.4" r="3.6"/><circle class="ld1" cx="94.8" cy="58.8" r="4.6"/><circle class="ld2" cx="165.2" cy="231.6" r="4.6"/><text class="ptt" x="102.8" y="63.3" text-anchor="start">1</text><text class="ptt" x="157.2" y="236.1" text-anchor="end">2</text><text class="lbt" x="130.0" y="26.0" text-anchor="middle">第二局　周天成</text><text class="lbt" x="130.0" y="276.0" text-anchor="middle">第一局　周天成</text></svg><p class="cap">儲存（固定座標）｜落點 1＝<code>(−2.20, 5.40)</code>；落點 2＝<code>(2.20, −5.40)</code></p></div><div><svg class="sv" viewBox="0 0 260 286" role="img"><title>顯示：周天成視角</title><desc>第二局資料 X、Y 同時變號後，兩局落點疊合於同一位置。</desc><rect class="cf" x="81.2" y="38.0" width="97.6" height="214.4"/><rect class="tint" x="81.2" y="145.2" width="97.6" height="107.2"/><line class="ln" x1="88.6" y1="38.0" x2="88.6" y2="252.4"/><line class="ln" x1="171.4" y1="38.0" x2="171.4" y2="252.4"/><line class="ln" x1="81.2" y1="50.2" x2="178.8" y2="50.2"/><line class="ln" x1="81.2" y1="240.2" x2="178.8" y2="240.2"/><line class="ln" x1="81.2" y1="113.5" x2="178.8" y2="113.5"/><line class="ln" x1="81.2" y1="176.9" x2="178.8" y2="176.9"/><line class="ln" x1="130.0" y1="113.5" x2="130.0" y2="38.0"/><line class="ln" x1="130.0" y1="176.9" x2="130.0" y2="252.4"/><rect class="cb" x="81.2" y="38.0" width="97.6" height="214.4"/><line class="net" x1="81.2" y1="145.2" x2="178.8" y2="145.2"/><circle class="post" cx="81.2" cy="145.2" r="2.6"/><circle class="post" cx="178.8" cy="145.2" r="2.6"/><line class="tr1" x1="139.6" y1="206.0" x2="96.5" y2="64.5" marker-end="url(#mk-acc)"/><line class="tr2" x1="143.6" y1="204.4" x2="100.5" y2="62.9" marker-end="url(#mk-gold)"/><circle class="pl" cx="139.6" cy="206.0" r="3.6"/><circle class="ring" cx="94.8" cy="58.8" r="8.5"/><circle class="ld1" cx="94.8" cy="58.8" r="4.6"/><line class="ldr" x1="85.8" y1="58.8" x2="77.2" y2="58.8"/><text class="ptt" x="74.2" y="63.3" text-anchor="end">1、2</text><text class="lbt" x="130.0" y="26.0" text-anchor="middle">對手</text><text class="lbt" x="130.0" y="276.0" text-anchor="middle">周天成（兩局）</text></svg><p class="cap">顯示（周天成在下方）｜第二局 X、Y 同時變號，兩局皆為 <code>(−2.20, 5.40)</code></p></div></div><figcaption><b>圖 4</b>儲存與顯示之分工（示意）。實線為第一局、虛線為第二局；灰點為周天成擊球位置。</figcaption></figure>
+ <p class="tx2">轉換規則：選定之選手位於 Y 正向半場時，顯示座標＝(−X, −Y)；位於 Y 負向半場時不變。原點在場地中心，這一步只需正負號同時變號。</p>
+
+ <h3>五、座標整個轉錯時怎麼發現：用羽球規則檢查</h3>
+ <h4 class="h4b">會出什麼錯</h4>
+ <p class="tx2">資料在不同軟體之間轉換，或把不同來源的資料合在一起時，座標可能整批弄反。常見的有三種：</p>
+ <ul class="rl">
+  <li><b>左右顛倒</b>：X 軸的方向弄反。</li>
+  <li><b>前後顛倒</b>：Y 軸的方向弄反。</li>
+  <li><b>整個轉半圈</b>：把甲、乙兩端認錯，等於 X、Y 同時弄反。</li>
+ </ul>
+ <p class="tx2">這三種錯，資料都還在球場範圍內，單看數字看不出來。中心提到的「擊球全落在自己這一側」，就是前後顛倒或整個轉半圈造成的。</p>
+ <h4 class="h4b">怎麼檢查</h4>
+ <p class="tx2">羽球規則本身就規定了選手可以站在哪裡。拿規則來對資料，就能發現座標有沒有弄反：</p>
+ <ol class="rl">
+  <li><b>檢查一：擊球者站在自己的半場。</b>規則規定，選手只能在自己這一側擊球（BWF Laws 10.2.1、11.2）。例如甲方第一局在 Y 負向的半場，他這一局的擊球位置就應該都在 Y 負向。資料若前後顛倒或整個轉半圈，甲方整局的擊球位置都會跑到對面。</li>
+  <li><b>檢查二：發球站在正確的發球區。</b>規則規定，發球方的分數是 0、2、4……時從右發球區發球，1、3、5……時從左發球區發球（Laws 10.1、11.1）。資料若左右顛倒，發球員整局都會站錯邊。</li>
+ </ol>
+ <figure class="fig"><div class="pn pn2"><div><svg class="sv" viewBox="0 0 260 286" role="img"><title>檢查一：擊球者站在自己的半場</title><desc>甲方第一局之擊球點應在下半場；前後顛倒後全部出現在對方半場。</desc><rect class="cf" x="81.2" y="38.0" width="97.6" height="214.4"/><rect class="tint" x="81.2" y="145.2" width="97.6" height="107.2"/><line class="ln" x1="88.6" y1="38.0" x2="88.6" y2="252.4"/><line class="ln" x1="171.4" y1="38.0" x2="171.4" y2="252.4"/><line class="ln" x1="81.2" y1="50.2" x2="178.8" y2="50.2"/><line class="ln" x1="81.2" y1="240.2" x2="178.8" y2="240.2"/><line class="ln" x1="81.2" y1="113.5" x2="178.8" y2="113.5"/><line class="ln" x1="81.2" y1="176.9" x2="178.8" y2="176.9"/><line class="ln" x1="130.0" y1="113.5" x2="130.0" y2="38.0"/><line class="ln" x1="130.0" y1="176.9" x2="130.0" y2="252.4"/><rect class="cb" x="81.2" y="38.0" width="97.6" height="214.4"/><line class="net" x1="81.2" y1="145.2" x2="178.8" y2="145.2"/><circle class="post" cx="81.2" cy="145.2" r="2.6"/><circle class="post" cx="178.8" cy="145.2" r="2.6"/><circle class="ok" cx="101.2" cy="228.4" r="4.2"/><circle class="ok" cx="149.2" cy="193.2" r="4.2"/><circle class="ok" cx="134.8" cy="164.4" r="4.2"/><circle class="ok" cx="115.6" cy="215.6" r="4.2"/><circle class="ok" cx="162.0" cy="234.8" r="4.2"/><circle class="ok" cx="96.4" cy="183.6" r="4.2"/><circle class="bad" cx="101.2" cy="62.0" r="4.2"/><circle class="bad" cx="149.2" cy="97.2" r="4.2"/><circle class="bad" cx="134.8" cy="126.0" r="4.2"/><circle class="bad" cx="115.6" cy="74.8" r="4.2"/><circle class="bad" cx="162.0" cy="55.6" r="4.2"/><circle class="bad" cx="96.4" cy="106.8" r="4.2"/><text class="lbt" x="130.0" y="26.0" text-anchor="middle">乙方半場</text><text class="lbt" x="130.0" y="276.0" text-anchor="middle">甲方第一局半場</text></svg><p class="cap">檢查一｜<span class="good">●</span> 甲方第一局的擊球位置都在自己半場；<span class="bad">○</span> 前後顛倒後，整局跑到對方半場</p></div><div><svg class="sv" viewBox="0 0 260 286" role="img"><title>檢查二：發球站在正確的發球區</title><desc>發球方 4 分（偶數）應自右發球區發球；左右顛倒後變成站在左發球區。</desc><rect class="cf" x="81.2" y="38.0" width="97.6" height="214.4"/><rect class="tint2" x="130.0" y="176.9" width="41.4" height="75.5"/><line class="ln" x1="88.6" y1="38.0" x2="88.6" y2="252.4"/><line class="ln" x1="171.4" y1="38.0" x2="171.4" y2="252.4"/><line class="ln" x1="81.2" y1="50.2" x2="178.8" y2="50.2"/><line class="ln" x1="81.2" y1="240.2" x2="178.8" y2="240.2"/><line class="ln" x1="81.2" y1="113.5" x2="178.8" y2="113.5"/><line class="ln" x1="81.2" y1="176.9" x2="178.8" y2="176.9"/><line class="ln" x1="130.0" y1="113.5" x2="130.0" y2="38.0"/><line class="ln" x1="130.0" y1="176.9" x2="130.0" y2="252.4"/><rect class="cb" x="81.2" y="38.0" width="97.6" height="214.4"/><line class="net" x1="81.2" y1="145.2" x2="178.8" y2="145.2"/><circle class="post" cx="81.2" cy="145.2" r="2.6"/><circle class="post" cx="178.8" cy="145.2" r="2.6"/><text class="sm" x="150.8" y="228.4" text-anchor="middle">右區</text><text class="sm" x="109.2" y="228.4" text-anchor="middle">左區</text><circle class="ok" cx="137.2" cy="188.4" r="4.6"/><circle class="bad" cx="122.8" cy="188.4" r="4.6"/><text class="lbt" x="130.0" y="26.0" text-anchor="middle">乙方</text><text class="lbt" x="130.0" y="276.0" text-anchor="middle">甲方（發球方）</text></svg><p class="cap">檢查二｜發球方 4 分（偶數）：<span class="good">●</span> 應站右發球區；<span class="bad">○</span> 左右顛倒後，變成站在左發球區</p></div></div><figcaption><b>圖 5</b>兩項規則檢查（示意）。綠色為正確資料，紅色為座標弄反後的位置。</figcaption></figure>
+ <h4 class="h4b">為什麼看整局、不看單拍</h4>
+ <p class="tx2">選手發球時常貼著中線站，標註稍有誤差，單一拍就可能被算到另一邊；規則也允許發球區站錯而當下沒有發現時，比分照算（Law 12）。因此不逐拍判錯，而是以一局為單位統計，超過一半對不上，才列入人工複核。</p>
+ <h4 class="h4b">示範資料試驗</h4>
+ <p class="tx2">拿 ShuttleSet 的 44 場、104 局，先換算成本標準的座標，再故意把座標弄錯，看兩項檢查抓不抓得到：</p>
+ <div class="narrow"><div class="tsc"><table class="gt"><thead><tr><th>情形</th><th>檢查一：擊球者在自己半場</th><th>檢查二：發球站對發球區</th><th>結果</th></tr></thead><tbody><tr><th scope="row">正確資料</th><td>每局至少 93.5% 符合</td><td>每局至少 64.3% 符合</td><td>沒有誤報</td></tr><tr><th scope="row">左右顛倒</th><td>每局至少 93.5% 符合</td><td>每局至多 35.7% 符合</td><td>104 局全部抓到</td></tr><tr><th scope="row">前後顛倒</th><td>每局至多 6.5% 符合</td><td>每局至少 64.3% 符合</td><td>104 局全部抓到</td></tr><tr><th scope="row">整個轉半圈</th><td>每局至多 6.5% 符合</td><td>每局至多 35.7% 符合</td><td>104 局全部抓到</td></tr></tbody></table></div></div>
+ <p class="tx2" style="margin-top:10px">正確的資料，兩項檢查都大致符合；只要座標弄反，至少有一項會整局對不上。</p>
+ <h4 class="h4b">與角落、長邊中點對照</h4>
+ <p class="tx2">若改以角落或長邊中點為原點，只靠「數值超出範圍」來發現錯誤，結果如下（同樣 104 局）：</p>
+ <div class="narrow"><div class="tsc"><table class="gt"><thead><tr><th>錯誤情形</th><th class="pick">球網中點＋兩項規則檢查</th><th>角落：只看數值是否超出範圍</th><th>長邊中點：只看數值是否超出範圍</th></tr></thead><tbody><tr><th scope="row">左右顛倒</th><td class="pick">104 局全部抓到</td><td>104 局全部抓到</td><td>104 局全部抓到</td></tr><tr><th scope="row">前後顛倒</th><td class="pick">104 局全部抓到</td><td>104 局全部抓到</td><td>抓不到</td></tr><tr><th scope="row">整個轉半圈</th><td class="pick">104 局全部抓到</td><td>抓不到</td><td>抓不到</td></tr><tr><th scope="row">原點約定錯誤（如誤用單打邊線）</th><td class="pick">不會發生</td><td>抓不到</td><td>抓不到</td></tr></tbody></table></div></div>
+ <p class="tx2" style="margin-top:10px">換句話說，不論原點放在哪裡，都需要這兩項規則檢查；有了規則檢查，球網中點沒有劣勢，還少了「原點約定錯誤」這類看不出來的錯。</p>
+ <p class="back"><a href="#i9"><span aria-hidden="true">←</span> 回第 9 項</a></p>
+</section>
+
+</main>
+</div>
+<script>
+{
+ const links=[...document.querySelectorAll('.side a')];
+ const secs=links.map(a=>document.getElementById(a.dataset.s)).filter(Boolean);
+ if('IntersectionObserver' in window && secs.length){
+  const seen=new Map();
+  const io=new IntersectionObserver(es=>{
+   es.forEach(e=>seen.set(e.target.id,e.isIntersecting));
+   const cur=secs.find(s=>seen.get(s.id));
+   if(cur)links.forEach(a=>a.classList.toggle('on',a.dataset.s===cur.id));
+  },{rootMargin:'-60px 0px -60% 0px'});
+  secs.forEach(s=>io.observe(s));
+ }
+}
+</script>
+</body>
+</html>
