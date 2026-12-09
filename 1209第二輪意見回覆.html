@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期末成果檢視意見第二輪回覆</title>
+<style>
+/*
+VOICE  正式回覆文件：先給結論，逐項對照，事實與依據並陳，語氣平實。
+IDEA   政府計畫之「審查意見回覆對照表」，以 Blueprint 精密模式排版。
+PICTURE 22 項意見之處理總圖（依處理方式著色，標示兩運動同步者）。
+COLOUR and TYPE  淺灰畫布、白色版面、Cerulean 為主色、金色為本團隊檢視之簽名色；系統無襯線字體，欄位名用等寬。
+LAYOUT 左側章節導覽（窄螢幕改為頂部捲動列），主欄最寬 1240px，表格於手機改為逐列堆疊。
+*/
+:root{
+ color-scheme:light;
+ --canvas:#F6F7F9;--bg:#FFFFFF;--bg-1:#EDEFF2;--bg-2:#E5E8EB;
+ --text:#1C2127;--text-2:#5F6B7C;--text-3:#738091;--text-4:#8F99A8;
+ --line:#DCE0E5;--line-2:#C5CBD3;--line-s:#8F99A8;
+ --accent:#147EB3;--accent-d:#0C5174;--accent-bg:rgba(104,193,238,.15);--accent-ln:rgba(20,126,179,.35);
+ --success:#238551;--success-d:#165A36;--success-bg:rgba(35,133,81,.08);
+ --danger:#CD4246;--danger-d:#8E292C;
+ --gold:#D1980B;--gold-d:#5C4405;--gold-bg:rgba(209,152,11,.10);--gold-ln:rgba(209,152,11,.32);
+ --slate:#738091;--slate-d:#2F343C;--slate-bg:rgba(115,128,145,.10);
+ --radius:2px;
+ --elev-1:0 0 0 1px rgba(17,20,24,.1),0 1px 1px rgba(17,20,24,.2);
+ --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+ --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+ color-scheme:dark;
+ --canvas:#1C2127;--bg:#252A31;--bg-1:#2F343C;--bg-2:#383E47;
+ --text:#F6F7F9;--text-2:#C5CBD3;--text-3:#ABB3BF;--text-4:#8F99A8;
+ --line:#383E47;--line-2:#404854;--line-s:#738091;
+ --accent:#3FA6DA;--accent-d:#68C1EE;--accent-bg:rgba(63,166,218,.14);--accent-ln:rgba(63,166,218,.4);
+ --success:#32A467;--success-d:#72CA9B;--success-bg:rgba(50,164,103,.12);
+ --danger:#E76A6E;--danger-d:#FA999C;
+ --gold-d:#FBD065;--slate-d:#C5CBD3;--elev-1:0 0 0 1px rgba(0,0,0,.4);
+}}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --canvas:#1C2127;--bg:#252A31;--bg-1:#2F343C;--bg-2:#383E47;
+ --text:#F6F7F9;--text-2:#C5CBD3;--text-3:#ABB3BF;--text-4:#8F99A8;
+ --line:#383E47;--line-2:#404854;--line-s:#738091;
+ --accent:#3FA6DA;--accent-d:#68C1EE;--accent-bg:rgba(63,166,218,.14);--accent-ln:rgba(63,166,218,.4);
+ --success:#32A467;--success-d:#72CA9B;--success-bg:rgba(50,164,103,.12);
+ --danger:#E76A6E;--danger-d:#FA999C;
+ --gold-d:#FBD065;--slate-d:#C5CBD3;--elev-1:0 0 0 1px rgba(0,0,0,.4);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-padding-top:64px}
+body{font-family:var(--font-sans);background:var(--canvas);color:var(--text);font-size:14px;line-height:1.28581;-webkit-font-smoothing:antialiased;overflow-x:clip}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--bg-1);border:1px solid var(--line);border-radius:var(--radius);padding:0 4px;overflow-wrap:anywhere;color:var(--text)}
+a{color:var(--accent)}
+.ic{flex:none;vertical-align:-1px}
+
+/* topbar */
+.top{position:sticky;top:0;z-index:20;height:52px;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.mark{width:26px;height:26px;display:grid;place-items:center;background:var(--text);color:var(--bg);font:700 11px/1 var(--font-mono);flex:none}
+.top .nm{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .ver{margin-left:auto;font:500 11px/1 var(--font-mono);color:var(--text-3);white-space:nowrap}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1480px;margin:0 auto}
+.side{position:sticky;top:52px;align-self:start;height:calc(100vh - 52px);overflow:auto;padding:24px 12px;border-right:1px solid var(--line);background:var(--bg)}
+.side .lb{font-size:11px;color:var(--text-4);padding:0 10px;margin-bottom:8px}
+.side a{display:block;padding:8px 10px;margin-left:-2px;border-left:2px solid transparent;color:var(--text-2);text-decoration:none;font-size:13px;line-height:1.4}
+.side a:hover{background:var(--bg-1);color:var(--text)}
+.side a.on{background:var(--bg-1);border-left-color:var(--accent);color:var(--text)}
+.side a .ct{font-family:var(--font-mono);font-size:11px;color:var(--text-4);margin-left:4px}
+.toc-row{display:none}
+main{padding:28px clamp(16px,3vw,40px) 64px;max-width:1240px}
+
+/* title block */
+.hd{background:var(--bg);border:1px solid var(--line);box-shadow:var(--elev-1);border-radius:var(--radius);padding:24px 28px}
+.hd .pre{font-size:12px;color:var(--text-3)}
+.hd h1{font-size:26px;line-height:1.25;font-weight:650;margin:6px 0 4px;text-wrap:balance}
+.hd .sub{font-size:14px;color:var(--text-2)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:18px;border:1px solid var(--line)}
+.meta div{padding:10px 12px;border-right:1px solid var(--line)}
+.meta div:last-child{border-right:0}
+.meta dt{font-size:11px;color:var(--text-4)}
+.meta dd{font-size:13px;margin-top:4px;line-height:1.45}
+.lead{margin-top:18px;font-size:15px;line-height:1.7;color:var(--text);padding:14px 16px;border-left:2px solid var(--accent);background:var(--accent-bg)}
+.lead b{font-weight:650}
+
+/* sections */
+section{margin-top:36px}
+h2{font-size:18px;font-weight:650;display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line-2);margin-bottom:16px}
+h2 .ct{font:500 12px/1 var(--font-mono);color:var(--text-3)}
+.intro{font-size:14px;line-height:1.75;color:var(--text-2);margin:-4px 0 16px;max-width:78ch}
+.card{background:var(--bg);border:1px solid var(--line);box-shadow:var(--elev-1);border-radius:var(--radius);padding:20px}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--bg);border:1px solid var(--line);box-shadow:var(--elev-1);border-radius:var(--radius);padding:16px 18px}
+.kpi .kl{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-3)}
+.kpi .kv{font-size:32px;font-weight:600;letter-spacing:-.02em;margin-top:8px;font-feature-settings:'tnum'}
+.kpi .kv small{font-size:13px;color:var(--text-3);font-weight:500;margin-left:4px}
+.kpi.ok .kl{color:var(--success-d)} .kpi.ok{border-top:2px solid var(--success)}
+.kpi.prop .kl{color:var(--accent-d)} .kpi.prop{border-top:2px solid var(--accent)}
+.kpi.self .kl{color:var(--gold-d)} .kpi.self{border-top:2px solid var(--gold)}
+.kpi.all{border-top:2px solid var(--text)}
+
+/* item map */
+.map{margin-top:14px}
+.map .gh{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:600;margin:4px 0 8px}
+.map .gh span{font:500 11px/1 var(--font-mono);color:var(--text-3)}
+.tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.tiles.b{grid-template-columns:repeat(7,minmax(0,1fr))}
+.tile{position:relative;display:flex;flex-direction:column;gap:4px;min-height:66px;padding:8px 9px 8px 11px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--line-s);border-radius:var(--radius);text-decoration:none;color:var(--text);transition:background .15s}
+.tile:hover{background:var(--bg-1)}
+.tile.ok{border-left-color:var(--success)} .tile.prop{border-left-color:var(--accent)} .tile.note{border-left-color:var(--slate)}
+.tile .tn{font:600 12px/1 var(--font-mono);color:var(--text-3)}
+.tile .tt{font-size:12.5px;line-height:1.3;font-weight:550}
+.tile .sync{margin-top:auto;align-self:flex-start;font-size:10.5px;line-height:1;padding:3px 5px;color:var(--slate-d);background:var(--slate-bg);border:1px solid var(--line-2);border-radius:var(--radius)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--text-2)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:1px}
+.principles{margin-top:16px;display:grid;gap:10px}
+.principles li{list-style:none;display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);font-size:14px;line-height:1.7}
+.principles li b{font-weight:600;color:var(--text)}
+.principles li span{color:var(--text-2)}
+
+/* tags */
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;line-height:1;padding:5px 8px;border:1px solid currentColor;border-radius:var(--radius);white-space:nowrap}
+.tag.ok{color:var(--success-d);background:var(--success-bg)}
+.tag.prop{color:var(--accent-d);background:var(--accent-bg)}
+.tag.note{color:var(--slate-d);background:var(--slate-bg)}
+.tag.self{color:var(--gold-d);background:var(--gold-bg);border-color:var(--gold-ln)}
+
+/* response table */
+.tw{background:var(--bg);border:1px solid var(--line-2);border-radius:var(--radius);box-shadow:var(--elev-1)}
+.rt{width:100%;border-collapse:collapse;table-layout:fixed}
+.rt col.w-no{width:52px} .rt col.w-is{width:27%} .rt col.w-ha{width:190px}
+.rt thead th{font-size:12px;font-weight:600;color:var(--text-3);text-align:left;padding:10px 12px;background:var(--bg-1);border-bottom:1px solid var(--line-2);position:sticky;top:52px;z-index:2}
+.rt tbody tr{border-bottom:1px solid var(--line)}
+.rt tbody tr:last-child{border-bottom:0}
+.rt tbody tr:target{background:var(--accent-bg)}
+.rt td{vertical-align:top;padding:16px 12px;font-size:14px;line-height:1.72;color:var(--text)}
+.rt td p+p,.rt td p+ol,.rt td p+ul,.rt td ol+p,.rt td ul+p,.rt td .ev+p,.rt td ol+.ev,.rt td p+.ev,.rt td .ev+ol,.rt td ul+.ev{margin-top:8px}
+.rt ol,.rt ul{padding-left:1.4em}
+.rt li+li{margin-top:4px}
+.c-no .no{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 4px;font:600 13px/1 var(--font-mono);color:var(--text);border:1px solid var(--line-2);border-radius:var(--radius);background:var(--bg-1)}
+.c-no .no.g{color:var(--gold-d);border-color:var(--gold-ln);background:var(--gold-bg)}
+.c-is{background:color-mix(in srgb,var(--bg-1) 45%,var(--bg))}
+.c-is .ti,.rt .ti{font-weight:650;font-size:14.5px;line-height:1.5;margin-bottom:6px}
+.c-is .is,.c-is .sg{font-size:13.5px;color:var(--text-2);line-height:1.7}
+.c-is .sg{margin-top:6px}
+.k{display:inline-block;font-size:11px;font-weight:600;color:var(--text-3);border:1px solid var(--line-2);border-radius:var(--radius);padding:1px 5px;margin-right:6px;line-height:1.5;vertical-align:1px;white-space:nowrap}
+.ev{font-size:13px;line-height:1.7;color:var(--text-2);padding:9px 12px;background:var(--slate-bg);border-left:2px solid var(--slate)}
+.ev b{color:var(--slate-d);font-weight:600;margin-right:4px}
+.wh{margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--text-2)}
+.wh .k{display:block;width:max-content;margin:0 0 4px}
+.syncnote{margin-top:8px;font-size:12px;line-height:1.5;color:var(--slate-d);padding:5px 8px;background:var(--slate-bg);border-radius:var(--radius)}
+.tx{font-size:14px;line-height:1.72;color:var(--text-2)}
+.self-t col.w-no{width:52px} .self-t col.w-wh{width:220px}
+
+/* change table */
+.ch{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px}
+.ch col.w-obj{width:30%} .ch col.w-ref{width:120px}
+.ch thead th{font-size:12px;font-weight:600;color:var(--text-3);text-align:left;padding:9px 12px;background:var(--bg-1);border-bottom:1px solid var(--line-2)}
+.ch td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}
+.ch td.obj{font-weight:600}
+.ch td.ref{font-family:var(--font-mono);font-size:12px;color:var(--text-3)}
+.ch tr.grp th{text-align:left;font-size:13px;font-weight:650;padding:12px 12px 8px;background:var(--bg);border-bottom:1px solid var(--line-2);color:var(--accent-d)}
+
+/* confirm */
+.cf{counter-reset:c;display:grid;gap:8px}
+.cf li{counter-increment:c;list-style:none;display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);font-size:14px;line-height:1.6}
+.cf li::before{content:counter(c);display:grid;place-items:center;width:26px;height:26px;font:600 12px/1 var(--font-mono);color:var(--accent-d);border:1px solid var(--accent-ln);background:var(--accent-bg);border-radius:var(--radius)}
+.cf .ref{font:500 12px/1 var(--font-mono);white-space:nowrap;text-decoration:none;padding:6px 8px;border:1px solid var(--line-2);border-radius:var(--radius);color:var(--text-2)}
+.cf .ref:hover{border-color:var(--text);color:var(--text)}
+.next{margin-top:16px;font-size:14px;line-height:1.8;color:var(--text-2)}
+.next p+p{margin-top:8px}
+.fill{display:inline-block;padding:0 6px;border:1px dashed var(--gold);color:var(--gold-d);background:var(--gold-bg);border-radius:var(--radius);font-weight:600}
+.refs{margin-top:36px;padding-top:16px;border-top:1px solid var(--line-2);font-size:12.5px;line-height:1.8;color:var(--text-3)}
+.refs li{margin-left:1.3em}
+
+/* responsive */
+@media (max-width:1100px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ .side{display:none}
+ .toc-row{display:flex;gap:4px;position:sticky;top:52px;z-index:15;overflow-x:auto;padding:8px clamp(16px,3vw,40px);background:var(--bg);border-bottom:1px solid var(--line)}
+ .toc-row a{flex:none;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;color:var(--text-2);white-space:nowrap}
+ html{scroll-padding-top:104px}
+ .rt thead th{top:96px}
+ .tiles,.tiles.b{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:760px){
+ .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .meta div:nth-child(2){border-right:0}
+ .meta div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .principles li{grid-template-columns:minmax(0,1fr);gap:4px}
+ .stack,.stack tbody,.stack td{display:block;width:100%}
+ .stack colgroup,.stack thead{display:none}
+ .stack tr{display:block;padding:12px 4px}
+ .stack td{padding:6px 10px;background:none}
+ .stack td::before{content:attr(data-l);display:block;font-size:11px;font-weight:600;color:var(--text-4);margin-bottom:2px}
+ .stack td.c-no::before{display:none}
+ .ch td.ref{width:auto}
+ .cf li{grid-template-columns:32px minmax(0,1fr)}
+ .cf .ref{grid-column:2;justify-self:start}
+ .hd{padding:18px}
+ .top .ver{display:none}
+ .hd h1{font-size:22px}
+}
+@media (max-width:420px){.tiles,.tiles.b{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi .kv{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* print：正式文件版式 */
+@media print{
+ @page{size:A4 landscape;margin:12mm 12mm}
+ :root,:root[data-theme=dark]{color-scheme:light;--canvas:#fff;--bg:#fff;--bg-1:#F3F4F6;--text:#000;--text-2:#222;--text-3:#444;--text-4:#555;--line:#BBB;--line-2:#888;--accent-d:#0C5174;--success-d:#165A36;--gold-d:#5C4405;--slate-d:#2F343C;--danger-d:#8E292C;--elev-1:none}
+ body{font-family:"標楷體","DFKai-SB","BiauKai","Kaiti TC",serif;font-size:11.5pt;background:#fff}
+ .top,.side,.toc-row{display:none!important}
+ .wrap{display:block}
+ main{max-width:none;padding:0}
+ .rt thead th{position:static}
+ thead{display:table-header-group}
+ .rt td{font-size:11pt;line-height:1.55}
+ .c-is{background:#F7F7F7}
+ section{break-before:auto}
+ h2{break-after:avoid}
+ .tile:hover{background:none}
+}
+
+/* item 9 annex */
+.rt td p.more{margin-top:10px}
+.more a,.back a{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;text-decoration:none;padding:6px 10px;border:1px solid var(--accent-ln);background:var(--accent-bg);color:var(--accent-d);border-radius:var(--radius)}
+.more a:hover,.back a:hover{border-color:var(--accent)}
+.annex{margin-top:48px}
+.annex>.lead{margin:0 0 4px}
+.annex h3{font-size:15.5px;font-weight:650;margin:34px 0 10px;padding-left:10px;border-left:2px solid var(--accent);line-height:1.4}
+.annex .tx2{font-size:14.5px;line-height:1.85;color:var(--text);max-width:84ch}
+.annex .tx2+.tx2{margin-top:8px}
+.annex .sub2{margin-top:14px;color:var(--text-2);font-size:13.5px}
+.box{margin:12px 0;padding:10px 14px;font-size:14px;line-height:1.8;border-left:2px solid;max-width:96ch}
+.box .k{margin-right:8px}
+.scn{border-color:var(--accent);background:var(--accent-bg)}
+.ana{border-color:var(--gold);background:var(--gold-bg);margin-top:14px}
+.ana .k{color:var(--gold-d);border-color:var(--gold-ln)}
+.rl{padding-left:1.4em;font-size:14.5px;line-height:1.8;max-width:84ch}
+.rl li+li{margin-top:6px}
+.fig{margin:14px 0 8px;padding:18px 16px 14px;background:var(--bg);border:1px solid var(--line);box-shadow:var(--elev-1);border-radius:var(--radius)}
+.fig figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--text-3)}
+.fig figcaption b{color:var(--text-2);font-weight:650;margin-right:8px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cmp .gh2{font-size:13px;font-weight:650;line-height:1.5;color:var(--text);padding-bottom:6px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.pn{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.pn>div{text-align:center}
+.pn2{max-width:640px;margin:0 auto}
+.cap{margin-top:6px;font-size:12.5px;line-height:1.6;color:var(--text-2)}
+.cap .bad{color:var(--danger-d);font-weight:600}
+.cap .good{color:var(--success-d);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+.two>.fig{margin:0}
+.tsc{overflow-x:auto}
+.narrow{max-width:920px}
+.annex h4{font-size:14.5px;font-weight:650;margin:18px 0 6px;color:var(--text);line-height:1.5}
+.annex .why h4:first-child{margin-top:0}
+.annex .h4b{margin-top:22px}
+.lg{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:0;box-sizing:border-box}
+.lg-c{background:var(--accent);border-radius:50%}
+.lg-s{border:2px solid var(--gold);background:var(--bg)}
+.lg-k{border:2px solid var(--danger);border-radius:50%;background:var(--bg)}
+.gt th.pick,.gt td.pick{background:var(--accent-bg)}
+.gt thead th.pick{color:var(--accent-d)}
+.sv .cand2{fill:var(--bg);stroke:var(--gold);stroke-width:1.8}
+table.gt{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--bg);border:1px solid var(--line)}
+.gt th,.gt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.6}
+.gt thead th{background:var(--bg-1);font-size:12px;color:var(--text-3);font-weight:600;line-height:1.45}
+.gt tbody th{font-weight:600;color:var(--text)}
+.gt td.num{font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
+.gt.df tbody th{width:84px;white-space:nowrap;color:var(--text-3);font-size:12.5px}
+.back{margin-top:28px}
+.mkdefs{position:absolute;width:0;height:0;overflow:hidden}
+.mk-acc{fill:var(--accent)} .mk-gold{fill:var(--gold)}
+.sv{width:100%;height:auto;display:block;margin:0 auto;max-width:290px}
+.sv text{font-family:var(--font-sans);font-size:13px;fill:var(--text-2)}
+.sv .lbt{fill:var(--text);font-weight:600}
+.sv .sm{font-size:12px;fill:var(--text-3)}
+.sv .cf{fill:var(--bg)}
+.sv .tint{fill:var(--accent-bg)}
+.sv .tint2{fill:var(--success-bg)}
+.sv .ln{stroke:var(--line-2);stroke-width:1;fill:none}
+.sv .cb{fill:none;stroke:var(--text-3);stroke-width:1.4}
+.sv .net{stroke:var(--text-2);stroke-width:2.2;stroke-linecap:round}
+.sv .post{fill:var(--text-2)}
+.sv .buf{fill:none;stroke:var(--line-s);stroke-width:1;stroke-dasharray:4 3}
+.sv .ax{stroke:var(--accent);stroke-width:2.2;fill:none}
+.sv .axt{fill:var(--accent-d);font-weight:700;font-family:var(--font-mono)}
+.sv .org,.sv .ctr{fill:var(--accent);stroke:var(--bg);stroke-width:1.5}
+.sv .pt{fill:var(--gold);stroke:var(--bg);stroke-width:1.5}
+.sv .ptt{fill:var(--gold-d);font-weight:700;font-family:var(--font-mono)}
+.sv .ok{fill:var(--success);stroke:var(--bg);stroke-width:1.2}
+.sv .bad{fill:none;stroke:var(--danger);stroke-width:2}
+.sv .cand{fill:var(--bg);stroke:var(--danger);stroke-width:1.6}
+.sv .ldr{stroke:var(--text-3);stroke-width:1;fill:none}
+.sv .pl{fill:var(--text-3)}
+.sv .ld1{fill:var(--accent);stroke:var(--bg);stroke-width:1.5}
+.sv .ld2{fill:var(--gold);stroke:var(--bg);stroke-width:1.5}
+.sv .ring{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:3 2}
+.sv .tr1{stroke:var(--accent);stroke-width:2;fill:none}
+.sv .tr2{stroke:var(--gold);stroke-width:2;fill:none;stroke-dasharray:5 3}
+@media (max-width:980px){.cmp{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.two>.fig{max-width:360px;margin:0 auto;width:100%}}
+@media print{
+ .annex{break-before:page;margin-top:0}
+ .fig,.box,.gt,.cmp>div{break-inside:avoid}
+ .annex h3{break-after:avoid}
+ .more a,.back{border:0;background:none;padding:0}
+ .back{display:none}
+}
+
+
+
+/* round-2 page */
+.lk{color:var(--accent-d);text-underline-offset:2px}
+.r2 .tx2{font-size:14.5px;line-height:1.85;color:var(--text);max-width:84ch}
+.r2 .tx2+.tx2{margin-top:8px}
+.r2 h4{font-size:14.5px;font-weight:650;margin:24px 0 8px;color:var(--text);line-height:1.5}
+.r2 .rl{margin-top:10px;max-width:88ch}
+.r2 .narrow{margin-top:14px}
+.r2 .gt td,.r2 .gt th{font-size:13.5px;line-height:1.65;vertical-align:top}
+.r2 .gt td.no{font-family:var(--font-mono);font-weight:650;white-space:nowrap}
+.r2 .gt th.it{text-align:left}
+.r2 .gt th.it code{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+@media (max-width:420px){.r2 .gt th.it code{font-size:11.5px}}
+.r2 .gt .mn{display:block;margin-top:3px;font:400 12.5px/1.5 var(--font-sans);color:var(--text-3)}
+.r2 .gt thead th:first-child{white-space:nowrap}
+.r2 .capx{margin-top:8px;font-size:12.5px;color:var(--text-3);line-height:1.6;max-width:88ch}
+.r2 .ev{margin-top:16px;max-width:96ch}
+</style>
+</head>
+<body>
+
+<header class="top"><span class="mark">SD</span><span class="nm">運動數據資料標準｜期末成果檢視意見第二輪回覆</span><span class="ver">規範書第 1.0 版／資料標準 1.0.0</span></header>
+<nav class="toc-row" aria-label="章節">
+ <a href="#s1">一、已確認事項</a><a href="#s2">二、第 15 項</a><a href="#s3">三、第 16 項</a><a href="#s4">四、資料交換規格</a>
+</nav>
+<div class="wrap">
+<aside class="side" aria-label="章節導覽">
+ <p class="lb">章節</p>
+ <a href="#s1" data-s="s1">一、已確認事項之處理<span class="ct">8</span></a>
+ <a href="#s2" data-s="s2">二、第 15 項　球種分類</a>
+ <a href="#s3" data-s="s3">三、第 16 項　識別碼</a>
+ <a href="#s4" data-s="s4">四、資料交換規格</a>
+</aside>
+<main>
+<div class="hd">
+ <p class="pre">115 年度「運動數據資料標準制定與示範推動計畫」｜期末成果</p>
+ <h1>羽球資料標準檢視意見　第二輪回覆</h1>
+ <p class="sub">回覆國家運動科學中心對<a class="lk" href="1130修正意見討論.html">第一輪回覆說明</a>之意見（第 9–11、15–21 項）</p>
+ <dl class="meta">
+  <div><dt>回覆對象</dt><dd>國家運動科學中心</dd></div>
+  <div><dt>回覆單位</dt><dd>本團隊</dd></div>
+  <div><dt>日期</dt><dd>中華民國 115 年 12 月 9 日</dd></div>
+  <div><dt>對應版本</dt><dd>規範書第 1.0 版／資料標準 1.0.0（送審版本）</dd></div>
+ </dl>
+ <p class="lead"><b>結論：</b>中心確認之 8 項，連同依建議辦理之 12 項與本團隊一併修正之 5 處，依第一輪回覆說明修正，併入資料標準 1.0.0；第 9 項另於規範書附座標系說明圖。第 15 項贊同中心之四欄設計，另提 3 點建議；第 16 項依中心說明調整擬議，並請中心確認 2 件事。資料交換規格是否開放使用，另行回覆。</p>
+</div>
+
+<section id="s1" class="r2">
+ <h2>一、已確認事項之處理<span class="ct">8 項</span></h2>
+ <p class="tx2">中心確認之 8 項，依第一輪回覆說明修正如下：</p>
+ <div class="narrow"><div class="tsc"><table class="gt"><thead><tr><th>項次</th><th>議題</th><th>處理</th></tr></thead><tbody><tr><td class="no">9</td><td>座標軸的方向</td><td>原點置於球網與中線交點，座標整場固定（甲方第一局所在半場為 Y 負向），並增設兩項規則檢核。規範書另附座標系說明圖，標示原點與 X、Y、Z 三軸正向；棒球篇比照附圖。</td></tr><tr><td class="no">10</td><td>Shot 座標超出值域</td><td>值域放寬至邊線外 3 公尺；超出者保留原值，列入品質問題清單供人工複核。</td></tr><tr><td class="no">11</td><td>Shot 雙打四人的站位</td><td>增列擊球方、接球方之搭檔位置 4 欄（選填、限雙打），並明定接球方之判定。</td></tr><tr><td class="no">17</td><td>Tournament 賽事主辦單位、組織層級</td><td><code>Organization.org_level</code> 改為選填，賽事層級以賽事實體為準；兩運動同步。</td></tr><tr><td class="no">18</td><td>Tournament 賽事等級代碼不夠細</td><td><code>tier</code> 增列洲際錦標賽、綜合性運動會；<code>tier_sublevel</code> 增列年終總決賽、國際挑戰賽、國際系列賽、未來系列賽。</td></tr><tr><td class="no">19</td><td>Person 選手的層級</td><td>國家代表隊以名冊記錄（組織類型增列國家代表隊，兩運動共用）；修正 <code>ELITE</code>、<code>AMT</code> 之定義。</td></tr><tr><td class="no">20</td><td>比賽時長算法</td><td>時長含局間休息、局中間歇與暫停；Match 增列結束時間。</td></tr><tr><td class="no">21</td><td>Rally 重發球與回合序號</td><td>重發球計為一個回合；序號連續、不跳號，缺漏改以比分逐回合之變化檢核。</td></tr></tbody></table></div></div>
+ <p class="tx2" style="margin-top:16px">依建議辦理之第 1–8、12–14、22 項，以及本團隊一併修正之 5 處，亦依第一輪回覆說明修正。另本團隊發現部分數值欄位之小數精度（總位數）訂定不一致，第一部 9.7 所引用之精度盤點表亦未收錄於規範書，一併修正。</p>
+ <p class="tx2">上述修正併入資料標準 1.0.0，不另進版。示範應用涉及第 15、16 項，將於兩項定案後一併更新。各項修正內容，詳見<a class="lk" href="1130修正意見討論.html">第一輪回覆說明</a>。</p>
+</section>
+
+<section id="s2" class="r2">
+ <h2>二、第 15 項　球種分類：對四欄設計之建議</h2>
+ <p class="tx2">中心規劃將 <code>shot_type</code> 改為原始類別、原始分類之規則、統一分類、是否由對照表推導四欄。本團隊贊同此方向：保留原始標註，各來源再以對照表轉換為中心之統一分類；日後統一分類修訂，可由原始類別重新轉換。為使設計更完整，提出以下 3 點建議。</p>
+ <div class="narrow"><div class="tsc"><table class="gt"><thead><tr><th>欄位</th><th>例一：ShuttleSet</th><th>例二：只標到粗分類之來源</th></tr></thead><tbody><tr><th scope="row" class="it"><code>shot_type_raw</code><span class="mn">原始類別</span></th><td>撲球</td><td>推撲球</td></tr><tr><th scope="row" class="it"><code>shot_type_raw_ref</code><span class="mn">原始分類之規則</span></th><td>ShuttleSet 分類規則</td><td>該來源之分類規則</td></tr><tr><th scope="row" class="it"><code>shot_type</code><span class="mn">中心統一分類</span></th><td>撲球</td><td><b>？</b></td></tr><tr><th scope="row" class="it"><code>shot_type_derived</code><span class="mn">是否由對照表推導</span></th><td>是</td><td>是</td></tr></tbody></table></div></div>
+ <p class="capx">？：「推撲球」為推球或撲球，無法對應至單一細類——即第 15 項原所指出之問題。</p>
+ <ol class="rl">
+  <li><b>統一分類分大類、細類兩層。</b>只標到粗分類之來源（如推撲球、網前小球）對應至大類，不必猜測細類；標得細之來源對應至細類，所屬大類由對照表推得。<code>shot_type</code> 填大類或細類之代碼，即可看出對應之粗細；無法對照者，<code>shot_type</code> 留空，原始類別照樣保留，待對照表補齊後再轉換。如此 <code>shot_type_derived</code> 維持是非值即可；第一輪擬增列之球種大類欄位（<code>shot_category</code>）亦無須另設。</li>
+  <li><b><code>shot_type_raw_ref</code> 記錄分類規則之代碼。</b>中心目前考慮記錄說明文件網址或規則表名稱。建議記錄「分類規則代碼」，另設分類規則登錄表，記錄代碼、名稱、版本與說明文件網址，各筆資料只記代碼。逐筆記錄網址，文件搬移即失效；逐筆記錄名稱，易有寫法不一；兩者也都無從區分同一規則之不同版本。</li>
+  <li><b>對照表訂定版本並公開。</b>對照表記錄各來源類別對應至統一分類之方式及適用版本。統一分類修訂時，可由原始類別依新版對照表重新轉換，結果可重現。</li>
+ </ol>
+ <p class="tx2" style="margin-top:14px">本團隊可提供 ShuttleSet 18 類之定義，及其與大類之對照草稿，供中心整理統一分類時參考。中心統一分類定案後，本團隊據以修正標準與示範應用。</p>
+</section>
+
+<section id="s3" class="r2">
+ <h2>三、第 16 項　識別碼：依中心說明調整擬議</h2>
+ <p class="tx2">感謝中心說明平台之識別碼配發邏輯。本團隊理解如下：</p>
+ <ol class="rl">
+  <li>通用 API 將身分證字號、電話、email 三個個資欄位各自加密產生雜湊值，惟僅規定至少填寫一項；來源 A 只填電話、來源 B 只填 email 時，無法判斷為同一人。</li>
+  <li>其他 API 亦各自產生雜湊值，惟與通用 API 所產生者皆不同。</li>
+  <li>資料之歸戶於使用者完成知情平台會員註冊後才發生，業務碼（<code>*_code</code>）須於歸戶後方能正確配發。</li>
+  <li>未帶完整三個個資欄位之資料，若於資料轉換（ETL）階段配發暫時識別碼，使用者註冊會員後須再改為系統之正式識別碼。</li>
+ </ol>
+ <p class="tx2" style="margin-top:14px">本團隊第一輪之擬議——資料轉換時即配發人員業務碼、以 <code>person_key</code> 比對同一人——與上述作法不符，調整如下：</p>
+ <ol class="rl">
+  <li><b>人員分為未歸戶、已歸戶兩階段。</b>未歸戶前，人員僅有內部流水號（<code>person_id</code>），不配發業務碼，亦不對外提供；歸戶後配發正式業務碼。<code>person_code</code> 由必填改為條件式必填：已歸戶或具公開身分者（見第 3 款）必填。歸戶前之資料尚未取得當事人同意，不對外發碼、不對外提供，亦符合知情同意之精神。</li>
+  <li><b>內部流水號不變，同一人以「併入」標記合併。</b>內部流水號一經產生即不變更。歸戶後發現多筆屬同一人時，以「併入」標記指向保留之一筆，相關資料無須逐筆改寫識別碼，可避免上述第 4 點所述之改碼作業。</li>
+  <li><b>公開身分之人員於資料轉換時即配發業務碼。</b>公開資料中之人員，如國際選手、國內公開賽事成績中之選手，多不會註冊知情平台會員，依上述規則將始終無法取得業務碼。此類人員以公開身分資訊識別：國際選手以國際總會之選手編號（羽球為 BWF 選手編號），國內選手以第一輪所提之比對規則（姓名＋出生日期＋國籍）。日後本人註冊歸戶，將歸戶身分連結至同一筆，業務碼不變。</li>
+  <li><b>外部識別碼改為兩運動共通之設計。</b>第一輪擬於羽球 Person 增列 <code>bwf_player_id</code>；考量棒球及日後新增之運動，改於第一部增列共通之「外部識別碼」，記錄人員、發碼單位代碼與編號，一人可有多筆。羽球記錄 BWF 選手編號；棒球記錄各聯盟、協會之選手編號（如中華職棒、日本職棒、美國職棒，同一人可能同時具有數個）；日後新增運動，只需於發碼單位代碼表增列。</li>
+  <li><b>修正 <code>person_key</code> 之定義。</b>現行規範書將 <code>person_key</code> 描述為以身分證統一編號加鹽雜湊產生、可跨系統比對同一人之值；依中心說明，歸戶前並無此一統一之比對值。改定義為「歸戶後由知情平台提供之識別值」，歸戶前留空；其內容依下列「請中心確認」第 2 題之結果訂定。</li>
+ </ol>
+ <h4>請中心確認</h4>
+ <ol class="rl">
+  <li>歸戶是否僅涉及人員？賽事、場館、組織等之業務碼，可否於資料轉換時即配發？</li>
+  <li>歸戶完成時，平台如何通知資料轉換流程（例如提供歸戶結果之查詢或通知機制），通知內容包含何種識別值？本團隊將據以補發業務碼、合併同一人之資料，並訂定 <code>person_key</code> 之內容。</li>
+ </ol>
+ <div class="ev"><b>供中心參考</b>為提高歸戶前之比對率，建議平台於雜湊前先統一格式（如電話去除空白與連字號、email 轉為小寫、身分證統一編號之英文字母轉為大寫），並於各 API 採用相同之雜湊方式。如此，同一人之資料即使來自不同 API，亦可於歸戶前先行比對。</div>
+</section>
+
+<section id="s4" class="r2">
+ <h2>四、資料交換規格是否開放使用</h2>
+ <p class="tx2">本團隊確認後另行回覆。</p>
+</section>
+
+</main>
+</div>
+
+<script>
+{
+ const links=[...document.querySelectorAll('.side a')];
+ const secs=links.map(a=>document.getElementById(a.dataset.s)).filter(Boolean);
+ if('IntersectionObserver' in window && secs.length){
+  const seen=new Map();
+  const io=new IntersectionObserver(es=>{
+   es.forEach(e=>seen.set(e.target.id,e.isIntersecting));
+   const cur=secs.find(s=>seen.get(s.id));
+   if(cur)links.forEach(a=>a.classList.toggle('on',a.dataset.s===cur.id));
+  },{rootMargin:'-60px 0px -60% 0px'});
+  secs.forEach(s=>io.observe(s));
+ }
+}
+</script>
+</body>
+</html>
