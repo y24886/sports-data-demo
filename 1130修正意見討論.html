@@ -59,6 +59,16 @@ a{color:var(--accent)}
 .mark{width:26px;height:26px;display:grid;place-items:center;background:var(--text);color:var(--bg);font:700 11px/1 var(--font-mono);flex:none}
 .top .nm{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .ver{margin-left:auto;font:500 11px/1 var(--font-mono);color:var(--text-3);white-space:nowrap}
+.rounds{margin-left:auto;display:flex;flex:none;border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden}
+.rounds a{display:flex;align-items:center;gap:6px;padding:7px 12px;font-size:13px;line-height:1;color:var(--text-2);text-decoration:none;white-space:nowrap}
+.rounds a+a{border-left:1px solid var(--line-2)}
+.rounds a:hover{background:var(--bg-1);color:var(--text)}
+.rounds a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.rounds a[aria-current=page]{background:var(--accent-bg);color:var(--accent-d);font-weight:600}
+.rounds .dt{font:500 11px/1 var(--font-mono);color:var(--text-3)}
+.rounds a[aria-current=page] .dt{color:var(--accent-d)}
+.rounds+.ver{margin-left:12px}
+@media (max-width:760px){.top{gap:10px;padding:0 14px}.rounds .dt{display:none}.rounds a{padding:7px 10px}}
 
 /* layout */
 .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1480px;margin:0 auto}
@@ -316,7 +326,7 @@ table.gt{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--b
 </style>
 </head>
 <body>
-<header class="top"><span class="mark">SD</span><span class="nm">運動數據資料標準｜期末成果檢視意見回覆說明</span><span class="ver">規範書第 1.0 版／資料標準 1.0.0</span></header>
+<header class="top"><span class="mark">SD</span><span class="nm">運動數據資料標準｜期末成果檢視意見回覆說明</span><nav class="rounds" aria-label="回覆輪次"><a href="1130修正意見討論.html" aria-current="page">第一輪<span class="dt">11/30</span></a><a href="1209第二輪意見回覆.html">第二輪<span class="dt">12/09</span></a></nav><span class="ver">規範書第 1.0 版／資料標準 1.0.0</span></header>
 <nav class="toc-row" aria-label="章節">
  <a href="#s1">一、回覆總覽</a><a href="#s2">二、須調整</a><a href="#s3">三、細節待討論</a><a href="#s4">四、一併修正</a><a href="#s5">五、異動彙整</a><a href="#s6">六、確認事項</a><a href="#ax1">附件一</a>
 </nav>

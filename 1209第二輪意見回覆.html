@@ -59,6 +59,16 @@ a{color:var(--accent)}
 .mark{width:26px;height:26px;display:grid;place-items:center;background:var(--text);color:var(--bg);font:700 11px/1 var(--font-mono);flex:none}
 .top .nm{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .ver{margin-left:auto;font:500 11px/1 var(--font-mono);color:var(--text-3);white-space:nowrap}
+.rounds{margin-left:auto;display:flex;flex:none;border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden}
+.rounds a{display:flex;align-items:center;gap:6px;padding:7px 12px;font-size:13px;line-height:1;color:var(--text-2);text-decoration:none;white-space:nowrap}
+.rounds a+a{border-left:1px solid var(--line-2)}
+.rounds a:hover{background:var(--bg-1);color:var(--text)}
+.rounds a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.rounds a[aria-current=page]{background:var(--accent-bg);color:var(--accent-d);font-weight:600}
+.rounds .dt{font:500 11px/1 var(--font-mono);color:var(--text-3)}
+.rounds a[aria-current=page] .dt{color:var(--accent-d)}
+.rounds+.ver{margin-left:12px}
+@media (max-width:760px){.top{gap:10px;padding:0 14px}.rounds .dt{display:none}.rounds a{padding:7px 10px}}
 
 /* layout */
 .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1480px;margin:0 auto}
@@ -335,7 +345,7 @@ table.gt{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--b
 </head>
 <body>
 
-<header class="top"><span class="mark">SD</span><span class="nm">運動數據資料標準｜期末成果檢視意見第二輪回覆</span><span class="ver">規範書第 1.0 版／資料標準 1.0.0</span></header>
+<header class="top"><span class="mark">SD</span><span class="nm">運動數據資料標準｜期末成果檢視意見第二輪回覆</span><nav class="rounds" aria-label="回覆輪次"><a href="1130修正意見討論.html">第一輪<span class="dt">11/30</span></a><a href="1209第二輪意見回覆.html" aria-current="page">第二輪<span class="dt">12/09</span></a></nav><span class="ver">規範書第 1.0 版／資料標準 1.0.0</span></header>
 <nav class="toc-row" aria-label="章節">
  <a href="#s1">一、已確認事項</a><a href="#s2">二、第 15 項</a><a href="#s3">三、第 16 項</a><a href="#s4">四、資料交換規格</a>
 </nav>
@@ -358,7 +368,7 @@ table.gt{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--b
   <div><dt>日期</dt><dd>中華民國 115 年 12 月 9 日</dd></div>
   <div><dt>對應版本</dt><dd>規範書第 1.0 版／資料標準 1.0.0（送審版本）</dd></div>
  </dl>
- <p class="lead"><b>結論：</b>中心確認之 8 項，連同依建議辦理之 12 項與本團隊一併修正之 5 處，依第一輪回覆說明修正，併入資料標準 1.0.0；第 9 項另於規範書附座標系說明圖。第 15 項贊同中心之四欄設計，另提 3 點建議；第 16 項依中心說明調整擬議，並請中心確認 2 件事。資料交換規格是否開放使用，另行回覆。</p>
+ <p class="lead"><b>結論：</b>中心確認之 8 項，連同依建議辦理之 12 項與本團隊一併修正之 5 處，依第一輪回覆說明修正，併入資料標準 1.0.0；第 9 項另於規範書附座標系說明圖。第 15 項贊同中心之四欄設計，另提 3 點建議；第 16 項依中心說明調整擬議，並請中心確認歸戶完成後之通知方式。資料交換規格是否開放使用，另行回覆。</p>
 </div>
 
 <section id="s1" class="r2">
@@ -393,17 +403,14 @@ table.gt{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--b
  </ol>
  <p class="tx2" style="margin-top:14px">本團隊第一輪之擬議——資料轉換時即配發人員業務碼、以 <code>person_key</code> 比對同一人——與上述作法不符，調整如下：</p>
  <ol class="rl">
-  <li><b>人員分為未歸戶、已歸戶兩階段。</b>未歸戶前，人員僅有內部流水號（<code>person_id</code>），不配發業務碼，亦不對外提供；歸戶後配發正式業務碼。<code>person_code</code> 由必填改為條件式必填：已歸戶或具公開身分者（見第 3 款）必填。歸戶前之資料尚未取得當事人同意，不對外發碼、不對外提供，亦符合知情同意之精神。</li>
+  <li><b>人員分為未歸戶、已歸戶兩階段。</b>歸戶前尚無法確認資料所屬之人，人員僅有內部流水號（<code>person_id</code>），不配發業務碼，亦不對外提供；歸戶後配發正式業務碼。<code>person_code</code> 由必填改為條件式必填：已歸戶或具公開身分者（見第 3 款）必填。歸戶僅涉及人員；賽事、場館、組織等之業務碼，仍於資料轉換時配發。</li>
   <li><b>內部流水號不變，同一人以「併入」標記合併。</b>內部流水號一經產生即不變更。歸戶後發現多筆屬同一人時，以「併入」標記指向保留之一筆，相關資料無須逐筆改寫識別碼，可避免上述第 4 點所述之改碼作業。</li>
   <li><b>公開身分之人員於資料轉換時即配發業務碼。</b>公開資料中之人員，如國際選手、國內公開賽事成績中之選手，多不會註冊知情平台會員，依上述規則將始終無法取得業務碼。此類人員以公開身分資訊識別：國際選手以國際總會之選手編號（羽球為 BWF 選手編號），國內選手以第一輪所提之比對規則（姓名＋出生日期＋國籍）。日後本人註冊歸戶，將歸戶身分連結至同一筆，業務碼不變。</li>
   <li><b>外部識別碼改為兩運動共通之設計。</b>第一輪擬於羽球 Person 增列 <code>bwf_player_id</code>；考量棒球及日後新增之運動，改於第一部增列共通之「外部識別碼」，記錄人員、發碼單位代碼與編號，一人可有多筆。羽球記錄 BWF 選手編號；棒球記錄各聯盟、協會之選手編號（如中華職棒、日本職棒、美國職棒，同一人可能同時具有數個）；日後新增運動，只需於發碼單位代碼表增列。</li>
-  <li><b>修正 <code>person_key</code> 之定義。</b>現行規範書將 <code>person_key</code> 描述為以身分證統一編號加鹽雜湊產生、可跨系統比對同一人之值；依中心說明，歸戶前並無此一統一之比對值。改定義為「歸戶後由知情平台提供之識別值」，歸戶前留空；其內容依下列「請中心確認」第 2 題之結果訂定。</li>
+  <li><b>修正 <code>person_key</code> 之定義。</b>現行規範書將 <code>person_key</code> 描述為以身分證統一編號加鹽雜湊產生、可跨系統比對同一人之值；依中心說明，歸戶前並無此一統一之比對值。改定義為「歸戶後由知情平台提供之識別值」，歸戶前留空；其內容依下列「請中心確認」事項之結果訂定。</li>
  </ol>
  <h4>請中心確認</h4>
- <ol class="rl">
-  <li>歸戶是否僅涉及人員？賽事、場館、組織等之業務碼，可否於資料轉換時即配發？</li>
-  <li>歸戶完成時，平台如何通知資料轉換流程（例如提供歸戶結果之查詢或通知機制），通知內容包含何種識別值？本團隊將據以補發業務碼、合併同一人之資料，並訂定 <code>person_key</code> 之內容。</li>
- </ol>
+ <p class="tx2">歸戶完成時，平台如何通知資料轉換流程（例如提供歸戶結果之查詢或通知機制），通知內容包含何種識別值？本團隊將據以補發業務碼、合併同一人之資料，並訂定 <code>person_key</code> 之內容。</p>
  <div class="ev"><b>供中心參考</b>為提高歸戶前之比對率，建議平台於雜湊前先統一格式（如電話去除空白與連字號、email 轉為小寫、身分證統一編號之英文字母轉為大寫），並於各 API 採用相同之雜湊方式。如此，同一人之資料即使來自不同 API，亦可於歸戶前先行比對。</div>
 </section>
 
