@@ -492,6 +492,53 @@
         }
       }
     },
+    "/rosters": {
+      "post": {
+        "summary": "上傳 Roster（名冊）",
+        "tags": [
+          "羽球"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Roster"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "建立成功"
+          },
+          "422": {
+            "description": "未通過資料契約驗證"
+          }
+        }
+      },
+      "get": {
+        "summary": "查詢 Roster（名冊）",
+        "tags": [
+          "羽球"
+        ],
+        "responses": {
+          "200": {
+            "description": "查詢結果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Roster"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/pairs": {
       "post": {
         "summary": "上傳 Pair（雙打配對）",
@@ -1059,6 +1106,134 @@
         }
       }
     },
+    "/video-assets": {
+      "post": {
+        "summary": "上傳 VideoAsset（影像檔）",
+        "tags": [
+          "羽球"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoAsset"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "建立成功"
+          },
+          "422": {
+            "description": "未通過資料契約驗證"
+          }
+        }
+      },
+      "get": {
+        "summary": "查詢 VideoAsset（影像檔）",
+        "tags": [
+          "羽球"
+        ],
+        "responses": {
+          "200": {
+            "description": "查詢結果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VideoAsset"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/classification-schemes": {
+      "post": {
+        "summary": "上傳 ClassificationScheme（分類規則登錄）",
+        "tags": [
+          "羽球"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClassificationScheme"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "建立成功"
+          },
+          "422": {
+            "description": "未通過資料契約驗證"
+          }
+        }
+      },
+      "get": {
+        "summary": "查詢 ClassificationScheme（分類規則登錄）",
+        "tags": [
+          "羽球"
+        ],
+        "responses": {
+          "200": {
+            "description": "查詢結果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ClassificationScheme"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/classification-schemes/{scheme_code}": {
+      "get": {
+        "summary": "以業務碼取得單筆 ClassificationScheme",
+        "tags": [
+          "羽球"
+        ],
+        "parameters": [
+          {
+            "name": "scheme_code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "分類規則代碼。對外指涉分類規則之代碼"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "單筆資料",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassificationScheme"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "查無資料"
+          }
+        }
+      }
+    },
     "/sessions": {
       "post": {
         "summary": "上傳 Session（訓練課次）",
@@ -1161,6 +1336,9 @@
       "Person": {
         "$ref": "./../schema/badminton/person.schema.json"
       },
+      "Roster": {
+        "$ref": "./../schema/badminton/roster.schema.json"
+      },
       "Pair": {
         "$ref": "./../schema/badminton/pair.schema.json"
       },
@@ -1181,6 +1359,12 @@
       },
       "Shot": {
         "$ref": "./../schema/badminton/shot.schema.json"
+      },
+      "VideoAsset": {
+        "$ref": "./../schema/badminton/video_asset.schema.json"
+      },
+      "ClassificationScheme": {
+        "$ref": "./../schema/badminton/classification_scheme.schema.json"
       },
       "Session": {
         "$ref": "./../schema/badminton/session.schema.json"

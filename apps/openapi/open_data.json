@@ -123,6 +123,238 @@
     }
    }
   },
+  "/badminton_shuttleset/classification_scheme": {
+   "get": {
+    "tags": [
+     "羽球技戰術（badminton_shuttleset）"
+    ],
+    "operationId": "get_badminton_shuttleset_classification_scheme",
+    "summary": "ClassificationScheme（分類規則登錄）　2 筆",
+    "description": "Staging 表 `staging.badminton_shuttleset_classification_scheme`（共 2 筆）。欄位定義依規範書資料典之 ClassificationScheme 實體；標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "description": "每頁筆數（1–1000，預設 100）",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "description": "略過筆數（分頁用，預設 0）",
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0
+      }
+     },
+     {
+      "name": "fields",
+      "in": "query",
+      "description": "只回傳指定欄位，以逗號分隔，如 `scheme_code,scheme_name,scheme_version`",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "description": "排序欄位；前加 `-` 為由大到小，如 `-scheme_code`",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "scheme_code",
+      "in": "query",
+      "description": "篩選：scheme_code 等於此值（分類規則代碼。對外指涉分類規則之代碼）",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "description": "篩選：status 等於此值（狀態）",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "查詢結果",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "dataset": {
+           "type": "string"
+          },
+          "total": {
+           "type": "integer",
+           "description": "符合條件之總筆數"
+          },
+          "limit": {
+           "type": "integer"
+          },
+          "offset": {
+           "type": "integer"
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/badminton_shuttleset__classification_scheme"
+           }
+          }
+         }
+        },
+        "example": {
+         "dataset": "badminton_shuttleset/classification_scheme",
+         "total": 2,
+         "limit": 1,
+         "offset": 0,
+         "items": [
+          {
+           "scheme_code": "SHUTTLESET-KDD2023",
+           "scheme_name": "ShuttleSet 擊球球種分類",
+           "scheme_version": "KDD 2023",
+           "target_field": "Shot.shot_type_raw",
+           "publisher": "國立陽明交通大學（ShuttleSet 研究團隊）",
+           "doc_url": "https://arxiv.org/abs/2306.04948",
+           "status": "ACTIVE",
+           "registered_date": "2026-12-28",
+           "description": "ShuttleSet 釋出檔之十八種擊球球種與「未知球種」；釋出檔將「過渡切球」誤作「過度切球」，以對照表 XW-B01 對應至中心統一分類"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooMany"
+     }
+    }
+   }
+  },
+  "/badminton_shuttleset/data_provider": {
+   "get": {
+    "tags": [
+     "羽球技戰術（badminton_shuttleset）"
+    ],
+    "operationId": "get_badminton_shuttleset_data_provider",
+    "summary": "DataProvider（資料提供者）　1 筆",
+    "description": "Staging 表 `staging.badminton_shuttleset_data_provider`（共 1 筆）。欄位定義依規範書資料典之 DataProvider 實體；標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "description": "每頁筆數（1–1000，預設 100）",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "description": "略過筆數（分頁用，預設 0）",
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0
+      }
+     },
+     {
+      "name": "fields",
+      "in": "query",
+      "description": "只回傳指定欄位，以逗號分隔，如 `provider_code,provider_name,provider_type`",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "description": "排序欄位；前加 `-` 為由大到小，如 `-provider_code`",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "provider_code",
+      "in": "query",
+      "description": "篩選：provider_code 等於此值（資料提供者業務碼）",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "查詢結果",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "dataset": {
+           "type": "string"
+          },
+          "total": {
+           "type": "integer",
+           "description": "符合條件之總筆數"
+          },
+          "limit": {
+           "type": "integer"
+          },
+          "offset": {
+           "type": "integer"
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/badminton_shuttleset__data_provider"
+           }
+          }
+         }
+        },
+        "example": {
+         "dataset": "badminton_shuttleset/data_provider",
+         "total": 1,
+         "limit": 1,
+         "offset": 0,
+         "items": [
+          {
+           "provider_code": "TW-PRV-000301",
+           "provider_name": "ShuttleSet（國立陽明交通大學，公開研究資料集）",
+           "provider_type": "VIDEO_ANNOTATION"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooMany"
+     }
+    }
+   }
+  },
   "/badminton_shuttleset/match": {
    "get": {
     "tags": [
@@ -202,6 +434,14 @@
       }
      },
      {
+      "name": "provider_code",
+      "in": "query",
+      "description": "篩選：provider_code 等於此值（資料提供者之業務碼（標準欄位 provider_id 對外以業務碼表示））",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "side_a_player_code",
       "in": "query",
       "description": "篩選：side_a_player_code 等於此值（甲方選手之業務碼（標準欄位 side_a_player_id 對外以業務碼表示））",
@@ -259,16 +499,18 @@
            "match_date": "2019-11-10",
            "round_name": "Finals",
            "discipline": "MS",
+           "scoring_system": "BO3_21",
            "status": "FINISHED",
+           "provider_code": "TW-PRV-000301",
            "side_a_player_code": "TW-BDM-P-386753",
            "side_b_player_code": "TW-BDM-P-282643",
            "duration_min": 83,
            "games_won_a": 2,
            "games_won_b": 1,
            "winner_side": "A",
-           "video_uri": "https://www.youtube.com/watch?v=O669aZhH0LI",
            "side_a_name": "Kento MOMOTA",
-           "side_b_name": "CHOU Tien Chen"
+           "side_b_name": "CHOU Tien Chen",
+           "side_a_first_half": 0
           }
          ]
         }
@@ -528,8 +770,8 @@
      "羽球技戰術（badminton_shuttleset）"
     ],
     "operationId": "get_badminton_shuttleset_quality_issue",
-    "summary": "資料品質紀錄　232 筆",
-    "description": "Staging 表 `staging.badminton_shuttleset_quality_issue`（共 232 筆）。標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
+    "summary": "資料品質紀錄　184 筆",
+    "description": "Staging 表 `staging.badminton_shuttleset_quality_issue`（共 184 筆）。標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
     "parameters": [
      {
       "name": "limit",
@@ -616,7 +858,7 @@
         },
         "example": {
          "dataset": "badminton_shuttleset/quality_issue",
-         "total": 232,
+         "total": 184,
          "limit": 1,
          "offset": 0,
          "items": [
@@ -625,11 +867,11 @@
            "rule": "CODE_MAPPED",
            "severity": "INFO",
            "entity": "Shot",
-           "field": "shot_type",
+           "field": "shot_type_raw",
            "raw_key": "過度切球",
            "before": "過度切球",
            "after": "PASSIVE_DROP",
-           "note": "資料集釋出檔之錯字「過度切球」對應為 PASSIVE_DROP（過渡切球），共 1356 拍"
+           "note": "資料集釋出檔之錯字「過度切球」依對照表 XW-B01（版本 1.0）對應為 PASSIVE_DROP（過渡切球），共 1356 拍；原值照樣存於 shot_type_raw"
           }
          ]
         }
@@ -752,15 +994,18 @@
          "offset": 0,
          "items": [
           {
-           "rally_code": "TW-BDM-R-4067610341",
+           "rally_code": "TW-BDM-R-6605790938",
            "match_game_code": "TW-BDM-M-63973036-G1",
            "match_code": "TW-BDM-M-63973036",
-           "rally_seq": 1,
-           "score_a": 1,
+           "rally_seq": 2,
+           "score_a": 2,
            "score_b": 0,
-           "win_reason": "OUT",
+           "win_reason": "NET",
+           "win_reason_detail": "NET_SHORT",
+           "quality_status": "NORMAL",
            "point_to": "A",
-           "shots": 2
+           "shots": 6,
+           "lose_reason_src": "未過網"
           }
          ]
         }
@@ -873,15 +1118,15 @@
      {
       "name": "shot_type",
       "in": "query",
-      "description": "篩選：shot_type 等於此值（球種。本次擊球之動作分類；代碼見代碼表 CL-B02）",
+      "description": "篩選：shot_type 等於此值（球種（中心統一分類）。本次擊球於中心統一分類之代碼；代碼見代碼表 CL-B02）",
       "schema": {
        "type": "string"
       }
      },
      {
-      "name": "provider_code",
+      "name": "video_code",
       "in": "query",
-      "description": "篩選：provider_code 等於此值（資料提供者之業務碼（標準欄位 provider_id 對外以業務碼表示））",
+      "description": "篩選：video_code 等於此值（影像檔之業務碼（標準欄位 video_id 對外以業務碼表示））",
       "schema": {
        "type": "string"
       }
@@ -930,28 +1175,35 @@
            "person_code": "TW-BDM-P-282643",
            "side": "B",
            "shot_seq": 2,
+           "shot_type_raw": "長球",
+           "shot_type_raw_ref": "SHUTTLESET-KDD2023",
            "shot_type": "CLEAR",
-           "shot_type_src": "長球",
+           "shot_type_derived": true,
            "landing_x_m": 1.68,
-           "landing_y_m": 6.943,
+           "landing_y_m": -6.943,
            "landing_height": "BELOW_NET",
            "is_around_head": false,
            "backhand": true,
            "is_winner": false,
            "error_type": "OUT",
+           "quality_status": "NORMAL",
            "video_frame_no": 11582,
            "video_time": "00:07:43",
            "landing_area": 13.0,
            "hit_x_m": -0.214,
-           "hit_y_m": -1.979,
+           "hit_y_m": 1.979,
            "hit_area": 7.0,
            "player_x_m": -0.48,
-           "player_y_m": -2.543,
+           "player_y_m": 2.543,
            "player_area": 8.0,
            "opponent_x_m": 0.007,
-           "opponent_y_m": 3.597,
+           "opponent_y_m": -3.597,
            "opponent_area": 8.0,
-           "provider_code": "TW-PRV-000301"
+           "partner_x_m": null,
+           "partner_y_m": null,
+           "opponent_partner_x_m": null,
+           "opponent_partner_y_m": null,
+           "video_code": "TW-BDM-M-63973036-V1"
           }
          ]
         }
@@ -1058,10 +1310,249 @@
          "offset": 0,
          "items": [
           {
-           "tournament_code": "TW-BDM-TN-431020",
-           "tournament_name": "Fuzhou Open 2019",
+           "tournament_code": "TW-BDM-TN-923776",
+           "tournament_name": "World Tour Finals",
            "tier": "BWF_WORLD_TOUR",
+           "tier_sublevel": "WORLD_TOUR_FINALS",
            "year": 2019
+          }
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooMany"
+     }
+    }
+   }
+  },
+  "/badminton_shuttleset/video_asset": {
+   "get": {
+    "tags": [
+     "羽球技戰術（badminton_shuttleset）"
+    ],
+    "operationId": "get_badminton_shuttleset_video_asset",
+    "summary": "VideoAsset（影像檔）　43 筆",
+    "description": "Staging 表 `staging.badminton_shuttleset_video_asset`（共 43 筆）。欄位定義依規範書資料典之 VideoAsset 實體；標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "description": "每頁筆數（1–1000，預設 100）",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "description": "略過筆數（分頁用，預設 0）",
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0
+      }
+     },
+     {
+      "name": "fields",
+      "in": "query",
+      "description": "只回傳指定欄位，以逗號分隔，如 `video_code,match_code,provider_code`",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "description": "排序欄位；前加 `-` 為由大到小，如 `-video_code`",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "video_code",
+      "in": "query",
+      "description": "篩選：video_code 等於此值（影像檔識別碼之業務碼（標準欄位 video_id 對外以業務碼表示））",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "match_code",
+      "in": "query",
+      "description": "篩選：match_code 等於此值（所屬比賽之業務碼（標準欄位 match_id 對外以業務碼表示））",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "provider_code",
+      "in": "query",
+      "description": "篩選：provider_code 等於此值（拍攝或提供單位之業務碼（標準欄位 provider_id 對外以業務碼表示））",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "查詢結果",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "dataset": {
+           "type": "string"
+          },
+          "total": {
+           "type": "integer",
+           "description": "符合條件之總筆數"
+          },
+          "limit": {
+           "type": "integer"
+          },
+          "offset": {
+           "type": "integer"
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/badminton_shuttleset__video_asset"
+           }
+          }
+         }
+        },
+        "example": {
+         "dataset": "badminton_shuttleset/video_asset",
+         "total": 43,
+         "limit": 1,
+         "offset": 0,
+         "items": [
+          {
+           "video_code": "TW-BDM-M-63973036-V1",
+           "match_code": "TW-BDM-M-63973036",
+           "provider_code": "TW-PRV-000301",
+           "camera_view": "VERTICAL",
+           "uri": "https://www.youtube.com/watch?v=O669aZhH0LI",
+           "frame_rate_fps": 25.0,
+           "access_level": "PUBLIC"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooMany"
+     }
+    }
+   }
+  },
+  "/badminton_tournament/data_provider": {
+   "get": {
+    "tags": [
+     "羽球賽事（badminton_tournament）"
+    ],
+    "operationId": "get_badminton_tournament_data_provider",
+    "summary": "DataProvider（資料提供者）　1 筆",
+    "description": "Staging 表 `staging.badminton_tournament_data_provider`（共 1 筆）。欄位定義依規範書資料典之 DataProvider 實體；標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "description": "每頁筆數（1–1000，預設 100）",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "description": "略過筆數（分頁用，預設 0）",
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0
+      }
+     },
+     {
+      "name": "fields",
+      "in": "query",
+      "description": "只回傳指定欄位，以逗號分隔，如 `provider_code,provider_name,provider_type`",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "description": "排序欄位；前加 `-` 為由大到小，如 `-provider_code`",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "provider_code",
+      "in": "query",
+      "description": "篩選：provider_code 等於此值（資料提供者業務碼）",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "查詢結果",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "dataset": {
+           "type": "string"
+          },
+          "total": {
+           "type": "integer",
+           "description": "符合條件之總筆數"
+          },
+          "limit": {
+           "type": "integer"
+          },
+          "offset": {
+           "type": "integer"
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/badminton_tournament__data_provider"
+           }
+          }
+         }
+        },
+        "example": {
+         "dataset": "badminton_tournament/data_provider",
+         "total": 1,
+         "limit": 1,
+         "offset": 0,
+         "items": [
+          {
+           "provider_code": "TW-PRV-000101",
+           "provider_name": "中華民國羽球協會（公開成績籤表）",
+           "provider_type": "MANUAL_RECORDER"
           }
          ]
         }
@@ -1151,6 +1642,14 @@
       "name": "event_category",
       "in": "query",
       "description": "篩選：event_category 等於此值（參賽組別。本場比賽所屬之參賽組別；代碼見代碼表 CL-B05）",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "provider_code",
+      "in": "query",
+      "description": "篩選：provider_code 等於此值（資料提供者之業務碼（標準欄位 provider_id 對外以業務碼表示））",
       "schema": {
        "type": "string"
       }
@@ -1247,6 +1746,8 @@
            "start_time": "14:45",
            "round_name": "甲組會外 Q#17",
            "event_category": "GROUP_A",
+           "scoring_system": "BO3_21",
+           "provider_code": "TW-PRV-000101",
            "stage": "會外",
            "match_no": "Q#17",
            "discipline": "MD",
@@ -1421,8 +1922,8 @@
      "羽球賽事（badminton_tournament）"
     ],
     "operationId": "get_badminton_tournament_organization",
-    "summary": "Organization（組織）　1 筆",
-    "description": "Staging 表 `staging.badminton_tournament_organization`（共 1 筆）。欄位定義依規範書資料典之 Organization 實體；標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
+    "summary": "Organization（組織）　446 筆",
+    "description": "Staging 表 `staging.badminton_tournament_organization`（共 446 筆）。欄位定義依規範書資料典之 Organization 實體；標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
     "parameters": [
      {
       "name": "limit",
@@ -1509,7 +2010,7 @@
         },
         "example": {
          "dataset": "badminton_tournament/organization",
-         "total": 1,
+         "total": 446,
          "limit": 1,
          "offset": 0,
          "items": [
@@ -1652,7 +2153,8 @@
            "pair_code": "TW-BDM-PR-332352",
            "player_a_code": "TW-BDM-P-337874",
            "player_b_code": "TW-BDM-P-782513",
-           "discipline": "MD"
+           "discipline": "MD",
+           "formed_date": "2025-12-29"
           }
          ]
         }
@@ -1784,8 +2286,8 @@
      "羽球賽事（badminton_tournament）"
     ],
     "operationId": "get_badminton_tournament_quality_issue",
-    "summary": "資料品質紀錄　713 筆",
-    "description": "Staging 表 `staging.badminton_tournament_quality_issue`（共 713 筆）。標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
+    "summary": "資料品質紀錄　715 筆",
+    "description": "Staging 表 `staging.badminton_tournament_quality_issue`（共 715 筆）。標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
     "parameters": [
      {
       "name": "limit",
@@ -1872,7 +2374,7 @@
         },
         "example": {
          "dataset": "badminton_tournament/quality_issue",
-         "total": 713,
+         "total": 715,
          "limit": 1,
          "offset": 0,
          "items": [
@@ -1886,6 +2388,132 @@
            "before": "周上德(Chiusióng-Tek)",
            "after": "周上德",
            "note": "姓名後附括號拼音，取中文姓名"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooMany"
+     }
+    }
+   }
+  },
+  "/badminton_tournament/roster": {
+   "get": {
+    "tags": [
+     "羽球賽事（badminton_tournament）"
+    ],
+    "operationId": "get_badminton_tournament_roster",
+    "summary": "Roster（名冊）　3,068 筆",
+    "description": "Staging 表 `staging.badminton_tournament_roster`（共 3,068 筆）。欄位定義依規範書資料典之 Roster 實體；標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "description": "每頁筆數（1–1000，預設 100）",
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 1000,
+       "default": 100
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "description": "略過筆數（分頁用，預設 0）",
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0
+      }
+     },
+     {
+      "name": "fields",
+      "in": "query",
+      "description": "只回傳指定欄位，以逗號分隔，如 `person_code,org_code,effective_date`",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "description": "排序欄位；前加 `-` 為由大到小，如 `-person_code`",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "person_code",
+      "in": "query",
+      "description": "篩選：person_code 等於此值（名冊人員之業務碼（標準欄位 person_id 對外以業務碼表示））",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "org_code",
+      "in": "query",
+      "description": "篩選：org_code 等於此值（所屬組織之業務碼（標準欄位 org_id 對外以業務碼表示））",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "tournament_code",
+      "in": "query",
+      "description": "篩選：tournament_code 等於此值（業務碼（tournament_code））",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "查詢結果",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "dataset": {
+           "type": "string"
+          },
+          "total": {
+           "type": "integer",
+           "description": "符合條件之總筆數"
+          },
+          "limit": {
+           "type": "integer"
+          },
+          "offset": {
+           "type": "integer"
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/badminton_tournament__roster"
+           }
+          }
+         }
+        },
+        "example": {
+         "dataset": "badminton_tournament/roster",
+         "total": 3068,
+         "limit": 1,
+         "offset": 0,
+         "items": [
+          {
+           "person_code": "TW-BDM-P-980488",
+           "org_code": "TW-BDM-O-7910",
+           "effective_date": "2025-12-27",
+           "tournament_code": "TW-BDM-TN-260001"
           }
          ]
         }
@@ -2011,6 +2639,7 @@
            "tournament_code": "TW-BDM-TN-260001",
            "tournament_name": "2026年第一次全國羽球排名賽",
            "tier": "DOMESTIC_OPEN",
+           "tier_sublevel": "NATIONAL",
            "host_org_code": "TW-BDM-O-0001",
            "host_org": "中華民國羽球協會",
            "venue_code": "TW-BDM-V-0001",
@@ -2088,6 +2717,14 @@
       }
      },
      {
+      "name": "country_code",
+      "in": "query",
+      "description": "篩選：country_code 等於此值（所在國家。場館所在國家代碼）",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "city_code",
       "in": "query",
       "description": "篩選：city_code 等於此值（縣市代碼。場館所在縣市行政代碼）",
@@ -2135,6 +2772,7 @@
            "venue_code": "TW-BDM-V-0001",
            "venue_name": "長庚科技大學體育館",
            "venue_type": "SCHOOL",
+           "country_code": "TW",
            "city_code": "68000"
           }
          ]
@@ -4213,6 +4851,27 @@
      }
     }
    },
+   "badminton_tournament__data_provider": {
+    "type": "object",
+    "description": "對應標準實體 DataProvider（資料提供者）。設計說明：與棒球共用同一套 DataProvider 設計（欄位定義完全一致），對應來源系統之 provider_name／site_name 欄位，為 ETL 層之資料源頭識別，與 Organization（賽事組織架構）為不同概念。",
+    "properties": {
+     "provider_code": {
+      "type": "string",
+      "nullable": true,
+      "description": "資料提供者業務碼"
+     },
+     "provider_name": {
+      "type": "string",
+      "nullable": true,
+      "description": "供應商名稱或統一編號。資料來源廠商之正式名稱或統一編號"
+     },
+     "provider_type": {
+      "type": "string",
+      "nullable": true,
+      "description": "提供者類型。資料來源之角色分類"
+     }
+    }
+   },
    "badminton_tournament__match": {
     "type": "object",
     "description": "對應標準實體 Match（單場對戰）。",
@@ -4251,6 +4910,16 @@
       "type": "string",
       "nullable": true,
       "description": "參賽組別。本場比賽所屬之參賽組別；代碼見代碼表 CL-B05"
+     },
+     "scoring_system": {
+      "type": "string",
+      "nullable": true,
+      "description": "計分制。本場比賽所採之計分制；代碼見代碼表 CL-B09"
+     },
+     "provider_code": {
+      "type": "string",
+      "nullable": true,
+      "description": "資料提供者之業務碼（標準欄位 provider_id 對外以業務碼表示）"
      },
      "stage": {
       "type": "string",
@@ -4351,7 +5020,7 @@
      "duration_min": {
       "type": "number",
       "nullable": true,
-      "description": "對戰時長（分鐘）。本場比賽實際進行時長（單位：min）"
+      "description": "對戰時長（分鐘）。自第一球發球起，至最後一球成為死球止之經過時間（單位：min）"
      },
      "games_won_a": {
       "type": "number",
@@ -4443,7 +5112,7 @@
      "org_name": {
       "type": "string",
       "nullable": true,
-      "description": "組織名稱。組織正式中文名稱"
+      "description": "組織名稱。組織之正式名稱"
      },
      "org_type": {
       "type": "string",
@@ -4464,7 +5133,7 @@
    },
    "badminton_tournament__pair": {
     "type": "object",
-    "description": "對應標準實體 Pair（雙打配對）。設計說明：IPTC Sport Schema 之 Membership／TeamMembership 概念處理選手與球隊間之長期隸屬關係，未涵蓋兩位選手臨時組成搭檔之情形，故本標準自行設計 Pair 實體，獨立於 Membership 架構之外，並允許同一選手同時關聯多個 Pair。",
+    "description": "對應標準實體 Pair（雙打配對）。設計說明：IPTC Sport Schema 之 Membership／TeamMembership 概念處理選手與球隊間之長期隸屬關係，未涵蓋兩位選手臨時組成搭檔之情形，故本標準自行設計 Pair 實體，獨立於 Membership 架構之外，並允許同一選手同時關聯多個 Pair。唯一性：同兩人搭檔同一雙打類別（discipline）僅建一筆 Pair，再次搭檔沿用同一筆，使配對得跨賽事累積成績與排名；（player_a_id、player_b_id、discipline）設唯一索引，從結構上防止重複建檔。",
     "properties": {
      "pair_code": {
       "type": "string",
@@ -4485,6 +5154,11 @@
       "type": "string",
       "nullable": true,
       "description": "雙打類別。此配對所屬之雙打競賽類別"
+     },
+     "formed_date": {
+      "type": "string",
+      "nullable": true,
+      "description": "組成日期。兩人首次搭檔之日期"
      }
     }
    },
@@ -4500,7 +5174,7 @@
      "full_name_zh": {
       "type": "string",
       "nullable": true,
-      "description": "選手姓名。選手中文姓名"
+      "description": "中文姓名。人員之正式中文姓名"
      },
      "person_role": {
       "type": "string",
@@ -4575,6 +5249,32 @@
      }
     }
    },
+   "badminton_tournament__roster": {
+    "type": "object",
+    "description": "對應標準實體 Roster（名冊）。設計說明：選手所屬組織隨時間改變（轉隊、入選國家代表隊），不宜作為人員之單一屬性——若以 Person.org_id 記錄，選手轉隊後其舊比賽即對應至現在之隊伍。故比照棒球 Roster 獨立為本實體，一筆記錄一段隸屬期間；同一人得同時有多筆有效紀錄（如企業隊與國家代表隊）。某場比賽時之所屬組織，以比賽日期對照本實體查得。",
+    "properties": {
+     "person_code": {
+      "type": "string",
+      "nullable": true,
+      "description": "名冊人員之業務碼（標準欄位 person_id 對外以業務碼表示）"
+     },
+     "org_code": {
+      "type": "string",
+      "nullable": true,
+      "description": "所屬組織之業務碼（標準欄位 org_id 對外以業務碼表示）"
+     },
+     "effective_date": {
+      "type": "string",
+      "nullable": true,
+      "description": "生效日。本筆隸屬關係之起始日"
+     },
+     "tournament_code": {
+      "type": "string",
+      "nullable": true,
+      "description": "業務碼（tournament_code）"
+     }
+    }
+   },
    "badminton_tournament__tournament": {
     "type": "object",
     "description": "對應標準實體 Tournament（賽事）。設計說明：一場賽事（如：全國羽球錦標賽）下轄多場 Match，正規化為獨立實體，避免賽事名稱／等級等屬性於每場 Match 重複儲存。",
@@ -4587,12 +5287,17 @@
      "tournament_name": {
       "type": "string",
       "nullable": true,
-      "description": "賽事名稱。賽事正式中文名稱"
+      "description": "賽事名稱。賽事之正式名稱"
      },
      "tier": {
       "type": "string",
       "nullable": true,
       "description": "賽事等級。賽事積分系列層級"
+     },
+     "tier_sublevel": {
+      "type": "string",
+      "nullable": true,
+      "description": "細部分級。賽事等級系列下之細部分級；代碼見代碼表 CL-B07"
      },
      "host_org_code": {
       "type": "string",
@@ -4646,17 +5351,94 @@
      "venue_name": {
       "type": "string",
       "nullable": true,
-      "description": "場館名稱。場館正式中文名稱"
+      "description": "場館名稱。場館之正式名稱"
      },
      "venue_type": {
       "type": "string",
       "nullable": true,
       "description": "場館類型。本場館之性質分類"
      },
+     "country_code": {
+      "type": "string",
+      "nullable": true,
+      "description": "所在國家。場館所在國家代碼"
+     },
      "city_code": {
       "type": "string",
       "nullable": true,
       "description": "縣市代碼。場館所在縣市行政代碼"
+     }
+    }
+   },
+   "badminton_shuttleset__classification_scheme": {
+    "type": "object",
+    "description": "對應標準實體 ClassificationScheme（分類規則登錄）。設計說明：記錄各來源資料所依據之分類規則（如 ShuttleSet 之球種分類、中心統一分類），一種規則之一個版本一筆。各筆擊球之 shot_type_raw_ref 只記規則代碼，規則之名稱、版本與說明文件集中於本實體，文件搬移時只需更新一處。由運科中心登錄；規則代碼一經登錄即不變更、不刪除——規則改版時新增一筆，舊資料仍對應至原版本；不再使用之規則以 status 停用。",
+    "properties": {
+     "scheme_code": {
+      "type": "string",
+      "nullable": true,
+      "description": "分類規則代碼。對外指涉分類規則之代碼"
+     },
+     "scheme_name": {
+      "type": "string",
+      "nullable": true,
+      "description": "分類規則名稱"
+     },
+     "scheme_version": {
+      "type": "string",
+      "nullable": true,
+      "description": "分類規則版本。分類規則本身之版次"
+     },
+     "target_field": {
+      "type": "string",
+      "nullable": true,
+      "description": "適用欄位。本規則所分類之標準欄位"
+     },
+     "publisher": {
+      "type": "string",
+      "nullable": true,
+      "description": "發布單位。分類規則之訂定或發布單位"
+     },
+     "doc_url": {
+      "type": "string",
+      "nullable": true,
+      "description": "說明文件網址。分類規則定義文件之位址"
+     },
+     "status": {
+      "type": "string",
+      "nullable": true,
+      "description": "狀態"
+     },
+     "registered_date": {
+      "type": "string",
+      "nullable": true,
+      "description": "登錄日期"
+     },
+     "description": {
+      "type": "string",
+      "nullable": true,
+      "description": "說明。本規則之適用範圍與注意事項"
+     }
+    }
+   },
+   "badminton_shuttleset__data_provider": {
+    "type": "object",
+    "description": "對應標準實體 DataProvider（資料提供者）。設計說明：與棒球共用同一套 DataProvider 設計（欄位定義完全一致），對應來源系統之 provider_name／site_name 欄位，為 ETL 層之資料源頭識別，與 Organization（賽事組織架構）為不同概念。",
+    "properties": {
+     "provider_code": {
+      "type": "string",
+      "nullable": true,
+      "description": "資料提供者業務碼"
+     },
+     "provider_name": {
+      "type": "string",
+      "nullable": true,
+      "description": "供應商名稱或統一編號。資料來源廠商之正式名稱或統一編號"
+     },
+     "provider_type": {
+      "type": "string",
+      "nullable": true,
+      "description": "提供者類型。資料來源之角色分類"
      }
     }
    },
@@ -4689,10 +5471,20 @@
       "nullable": true,
       "description": "競賽類別。本場比賽所屬競賽類別"
      },
+     "scoring_system": {
+      "type": "string",
+      "nullable": true,
+      "description": "計分制。本場比賽所採之計分制；代碼見代碼表 CL-B09"
+     },
      "status": {
       "type": "string",
       "nullable": true,
       "description": "比賽狀態。本場比賽之最終狀態；代碼見代碼表 CL-B06"
+     },
+     "provider_code": {
+      "type": "string",
+      "nullable": true,
+      "description": "資料提供者之業務碼（標準欄位 provider_id 對外以業務碼表示）"
      },
      "side_a_player_code": {
       "type": "string",
@@ -4707,7 +5499,7 @@
      "duration_min": {
       "type": "integer",
       "nullable": true,
-      "description": "對戰時長（分鐘）。本場比賽實際進行時長（單位：min）"
+      "description": "對戰時長（分鐘）。自第一球發球起，至最後一球成為死球止之經過時間（單位：min）"
      },
      "games_won_a": {
       "type": "integer",
@@ -4724,12 +5516,6 @@
       "nullable": true,
       "description": "勝方。本場比賽最終獲勝之一方"
      },
-     "video_uri": {
-      "type": "string",
-      "nullable": true,
-      "description": "延伸欄位（非標準）：來源追溯或分析輔助用，不在資料典之內",
-      "x-standard": false
-     },
      "side_a_name": {
       "type": "string",
       "nullable": true,
@@ -4738,6 +5524,12 @@
      },
      "side_b_name": {
       "type": "string",
+      "nullable": true,
+      "description": "延伸欄位（非標準）：來源追溯或分析輔助用，不在資料典之內",
+      "x-standard": false
+     },
+     "side_a_first_half": {
+      "type": "integer",
       "nullable": true,
       "description": "延伸欄位（非標準）：來源追溯或分析輔助用，不在資料典之內",
       "x-standard": false
@@ -4787,13 +5579,12 @@
      "full_name_en": {
       "type": "string",
       "nullable": true,
-      "description": "延伸欄位（非標準）：來源追溯或分析輔助用，不在資料典之內",
-      "x-standard": false
+      "description": "英文姓名。人員之官方英文姓名"
      },
      "full_name_zh": {
       "type": "string",
       "nullable": true,
-      "description": "選手姓名。選手中文姓名"
+      "description": "中文姓名。人員之正式中文姓名"
      },
      "person_role": {
       "type": "string",
@@ -4889,22 +5680,32 @@
      "rally_seq": {
       "type": "integer",
       "nullable": true,
-      "description": "回合序號。本局（訓練情境為本課次）內第幾個回合"
+      "description": "回合序號。本局（訓練情境為本課次）內回合之發生順序"
      },
      "score_a": {
       "type": "integer",
       "nullable": true,
-      "description": "甲方當前比分。本回合發生時甲方之比分"
+      "description": "甲方比分。本回合結束後甲方之比分"
      },
      "score_b": {
       "type": "integer",
       "nullable": true,
-      "description": "乙方當前比分。本回合發生時乙方之比分"
+      "description": "乙方比分。本回合結束後乙方之比分"
      },
      "win_reason": {
       "type": "string",
       "nullable": true,
       "description": "回合結束原因。本回合結束之原因代碼；代碼見代碼表 CL-B03"
+     },
+     "win_reason_detail": {
+      "type": "string",
+      "nullable": true,
+      "description": "回合結束原因細項。依 BWF 規則條文或學術標註類別之細分；代碼見代碼表 CL-B10"
+     },
+     "quality_status": {
+      "type": "string",
+      "nullable": true,
+      "description": "回合品質標記。本回合資料之標註品質"
      },
      "point_to": {
       "type": "string",
@@ -4914,6 +5715,12 @@
      },
      "shots": {
       "type": "integer",
+      "nullable": true,
+      "description": "延伸欄位（非標準）：來源追溯或分析輔助用，不在資料典之內",
+      "x-standard": false
+     },
+     "lose_reason_src": {
+      "type": "string",
       "nullable": true,
       "description": "延伸欄位（非標準）：來源追溯或分析輔助用，不在資料典之內",
       "x-standard": false
@@ -4961,16 +5768,25 @@
       "nullable": true,
       "description": "擊球序號。本次擊球於所屬回合內之序號"
      },
+     "shot_type_raw": {
+      "type": "string",
+      "nullable": true,
+      "description": "原始球種。來源標註之原始類別，照原樣保存"
+     },
+     "shot_type_raw_ref": {
+      "type": "string",
+      "nullable": true,
+      "description": "原始分類規則。shot_type_raw 所依據之分類規則代碼"
+     },
      "shot_type": {
       "type": "string",
       "nullable": true,
-      "description": "球種。本次擊球之動作分類；代碼見代碼表 CL-B02"
+      "description": "球種（中心統一分類）。本次擊球於中心統一分類之代碼；代碼見代碼表 CL-B02"
      },
-     "shot_type_src": {
-      "type": "string",
+     "shot_type_derived": {
+      "type": "boolean",
       "nullable": true,
-      "description": "延伸欄位（非標準）：來源追溯或分析輔助用，不在資料典之內",
-      "x-standard": false
+      "description": "是否由對照表推導。shot_type 是否依對照表由原始類別轉換而得"
      },
      "landing_x_m": {
       "type": "number",
@@ -5007,10 +5823,15 @@
       "nullable": true,
       "description": "失誤類型。若本次擊球為失誤，其原因分類；非失誤球則留空"
      },
+     "quality_status": {
+      "type": "string",
+      "nullable": true,
+      "description": "擊球品質標記。本次擊球資料之標註品質"
+     },
      "video_frame_no": {
       "type": "integer",
       "nullable": true,
-      "description": "影片幀號。本次擊球於對應影片中之幀序號"
+      "description": "影格序號。本次擊球於所屬影像檔（整場原始影片）中之影格序號"
      },
      "video_time": {
       "type": "string",
@@ -5056,22 +5877,42 @@
      "opponent_x_m": {
       "type": "number",
       "nullable": true,
-      "description": "接球方位置之 X 軸。擊球瞬間準備回擊本球之對手於球場平面之位置（單位：m）"
+      "description": "接球方位置之 X 軸。擊球瞬間接球方於球場平面之位置（單位：m）"
      },
      "opponent_y_m": {
       "type": "number",
       "nullable": true,
-      "description": "接球方位置之 Y 軸。擊球瞬間準備回擊本球之對手於球場平面之位置（單位：m）"
+      "description": "接球方位置之 Y 軸。擊球瞬間接球方於球場平面之位置（單位：m）"
      },
      "opponent_area": {
       "type": "number",
       "nullable": true,
       "description": "接球方區域。擊球瞬間接球方所在之場區代碼"
      },
-     "provider_code": {
+     "partner_x_m": {
       "type": "string",
       "nullable": true,
-      "description": "資料提供者之業務碼（標準欄位 provider_id 對外以業務碼表示）"
+      "description": "擊球方搭檔位置之 X 軸。擊球瞬間擊球者之搭檔於球場平面之位置（單位：m）"
+     },
+     "partner_y_m": {
+      "type": "string",
+      "nullable": true,
+      "description": "擊球方搭檔位置之 Y 軸。擊球瞬間擊球者之搭檔於球場平面之位置（單位：m）"
+     },
+     "opponent_partner_x_m": {
+      "type": "string",
+      "nullable": true,
+      "description": "接球方搭檔位置之 X 軸。擊球瞬間接球方之搭檔於球場平面之位置（單位：m）"
+     },
+     "opponent_partner_y_m": {
+      "type": "string",
+      "nullable": true,
+      "description": "接球方搭檔位置之 Y 軸。擊球瞬間接球方之搭檔於球場平面之位置（單位：m）"
+     },
+     "video_code": {
+      "type": "string",
+      "nullable": true,
+      "description": "影像檔之業務碼（標準欄位 video_id 對外以業務碼表示）"
      }
     }
    },
@@ -5087,18 +5928,64 @@
      "tournament_name": {
       "type": "string",
       "nullable": true,
-      "description": "賽事名稱。賽事正式中文名稱"
+      "description": "賽事名稱。賽事之正式名稱"
      },
      "tier": {
       "type": "string",
       "nullable": true,
       "description": "賽事等級。賽事積分系列層級"
      },
+     "tier_sublevel": {
+      "type": "string",
+      "nullable": true,
+      "description": "細部分級。賽事等級系列下之細部分級；代碼見代碼表 CL-B07"
+     },
      "year": {
       "type": "integer",
       "nullable": true,
       "description": "延伸欄位（非標準）：來源追溯或分析輔助用，不在資料典之內",
       "x-standard": false
+     }
+    }
+   },
+   "badminton_shuttleset__video_asset": {
+    "type": "object",
+    "description": "對應標準實體 VideoAsset（影像檔）。設計說明：比照棒球 VideoAsset，一支影片一筆。影片之幀率、解析度與機位為解讀影格序號之必要資訊——拿不到影片檔之使用者讀不到幀率，影格序號即無從換算為時間；幀率與解析度亦影響日後串接軌跡、骨架資料。原 Shot.video_uri 每拍記錄一個位址，改由本實體記錄後刪除。",
+    "properties": {
+     "video_code": {
+      "type": "string",
+      "nullable": true,
+      "description": "影像檔識別碼之業務碼（標準欄位 video_id 對外以業務碼表示）"
+     },
+     "match_code": {
+      "type": "string",
+      "nullable": true,
+      "description": "所屬比賽之業務碼（標準欄位 match_id 對外以業務碼表示）"
+     },
+     "provider_code": {
+      "type": "string",
+      "nullable": true,
+      "description": "拍攝或提供單位之業務碼（標準欄位 provider_id 對外以業務碼表示）"
+     },
+     "camera_view": {
+      "type": "string",
+      "nullable": true,
+      "description": "機位；代碼見代碼表 CL-B11"
+     },
+     "uri": {
+      "type": "string",
+      "nullable": true,
+      "description": "儲存位址。影片之物件儲存路徑或公開網址"
+     },
+     "frame_rate_fps": {
+      "type": "number",
+      "nullable": true,
+      "description": "幀率。影片每秒影格數"
+     },
+     "access_level": {
+      "type": "string",
+      "nullable": true,
+      "description": "取用權限等級"
      }
     }
    }
@@ -5388,6 +6275,23 @@
    ]
   },
   {
+   "dataset": "badminton_tournament/data_provider",
+   "domain": "badminton_tournament",
+   "domain_name": "羽球賽事",
+   "table": "data_provider",
+   "entity": "DataProvider",
+   "label": "DataProvider（資料提供者）",
+   "rows": 1,
+   "columns": [
+    "provider_code",
+    "provider_name",
+    "provider_type"
+   ],
+   "filters": [
+    "provider_code"
+   ]
+  },
+  {
    "dataset": "badminton_tournament/match",
    "domain": "badminton_tournament",
    "domain_name": "羽球賽事",
@@ -5403,6 +6307,8 @@
     "start_time",
     "round_name",
     "event_category",
+    "scoring_system",
+    "provider_code",
     "stage",
     "match_no",
     "discipline",
@@ -5435,6 +6341,7 @@
     "tournament_code",
     "venue_code",
     "event_category",
+    "provider_code",
     "discipline",
     "side_a_player_code",
     "side_b_player_code",
@@ -5471,7 +6378,7 @@
    "table": "organization",
    "entity": "Organization",
    "label": "Organization（組織）",
-   "rows": 1,
+   "rows": 446,
    "columns": [
     "org_code",
     "org_name",
@@ -5496,7 +6403,8 @@
     "pair_code",
     "player_a_code",
     "player_b_code",
-    "discipline"
+    "discipline",
+    "formed_date"
    ],
    "filters": [
     "pair_code",
@@ -5530,7 +6438,7 @@
    "table": "quality_issue",
    "entity": null,
    "label": "資料品質紀錄",
-   "rows": 713,
+   "rows": 715,
    "columns": [
     "source",
     "rule",
@@ -5548,6 +6456,26 @@
    ]
   },
   {
+   "dataset": "badminton_tournament/roster",
+   "domain": "badminton_tournament",
+   "domain_name": "羽球賽事",
+   "table": "roster",
+   "entity": "Roster",
+   "label": "Roster（名冊）",
+   "rows": 3068,
+   "columns": [
+    "person_code",
+    "org_code",
+    "effective_date",
+    "tournament_code"
+   ],
+   "filters": [
+    "person_code",
+    "org_code",
+    "tournament_code"
+   ]
+  },
+  {
    "dataset": "badminton_tournament/tournament",
    "domain": "badminton_tournament",
    "domain_name": "羽球賽事",
@@ -5559,6 +6487,7 @@
     "tournament_code",
     "tournament_name",
     "tier",
+    "tier_sublevel",
     "host_org_code",
     "host_org",
     "venue_code",
@@ -5585,11 +6514,54 @@
     "venue_code",
     "venue_name",
     "venue_type",
+    "country_code",
     "city_code"
    ],
    "filters": [
     "venue_code",
+    "country_code",
     "city_code"
+   ]
+  },
+  {
+   "dataset": "badminton_shuttleset/classification_scheme",
+   "domain": "badminton_shuttleset",
+   "domain_name": "羽球技戰術",
+   "table": "classification_scheme",
+   "entity": "ClassificationScheme",
+   "label": "ClassificationScheme（分類規則登錄）",
+   "rows": 2,
+   "columns": [
+    "scheme_code",
+    "scheme_name",
+    "scheme_version",
+    "target_field",
+    "publisher",
+    "doc_url",
+    "status",
+    "registered_date",
+    "description"
+   ],
+   "filters": [
+    "scheme_code",
+    "status"
+   ]
+  },
+  {
+   "dataset": "badminton_shuttleset/data_provider",
+   "domain": "badminton_shuttleset",
+   "domain_name": "羽球技戰術",
+   "table": "data_provider",
+   "entity": "DataProvider",
+   "label": "DataProvider（資料提供者）",
+   "rows": 1,
+   "columns": [
+    "provider_code",
+    "provider_name",
+    "provider_type"
+   ],
+   "filters": [
+    "provider_code"
    ]
   },
   {
@@ -5606,22 +6578,25 @@
     "match_date",
     "round_name",
     "discipline",
+    "scoring_system",
     "status",
+    "provider_code",
     "side_a_player_code",
     "side_b_player_code",
     "duration_min",
     "games_won_a",
     "games_won_b",
     "winner_side",
-    "video_uri",
     "side_a_name",
-    "side_b_name"
+    "side_b_name",
+    "side_a_first_half"
    ],
    "filters": [
     "match_code",
     "tournament_code",
     "discipline",
     "status",
+    "provider_code",
     "side_a_player_code",
     "side_b_player_code"
    ]
@@ -5673,7 +6648,7 @@
    "table": "quality_issue",
    "entity": null,
    "label": "資料品質紀錄",
-   "rows": 232,
+   "rows": 184,
    "columns": [
     "source",
     "rule",
@@ -5706,8 +6681,11 @@
     "score_a",
     "score_b",
     "win_reason",
+    "win_reason_detail",
+    "quality_status",
     "point_to",
-    "shots"
+    "shots",
+    "lose_reason_src"
    ],
    "filters": [
     "rally_code",
@@ -5731,8 +6709,10 @@
     "person_code",
     "side",
     "shot_seq",
+    "shot_type_raw",
+    "shot_type_raw_ref",
     "shot_type",
-    "shot_type_src",
+    "shot_type_derived",
     "landing_x_m",
     "landing_y_m",
     "landing_height",
@@ -5740,6 +6720,7 @@
     "backhand",
     "is_winner",
     "error_type",
+    "quality_status",
     "video_frame_no",
     "video_time",
     "landing_area",
@@ -5752,7 +6733,11 @@
     "opponent_x_m",
     "opponent_y_m",
     "opponent_area",
-    "provider_code"
+    "partner_x_m",
+    "partner_y_m",
+    "opponent_partner_x_m",
+    "opponent_partner_y_m",
+    "video_code"
    ],
    "filters": [
     "shot_code",
@@ -5762,7 +6747,7 @@
     "person_code",
     "side",
     "shot_type",
-    "provider_code"
+    "video_code"
    ]
   },
   {
@@ -5777,10 +6762,34 @@
     "tournament_code",
     "tournament_name",
     "tier",
+    "tier_sublevel",
     "year"
    ],
    "filters": [
     "tournament_code"
+   ]
+  },
+  {
+   "dataset": "badminton_shuttleset/video_asset",
+   "domain": "badminton_shuttleset",
+   "domain_name": "羽球技戰術",
+   "table": "video_asset",
+   "entity": "VideoAsset",
+   "label": "VideoAsset（影像檔）",
+   "rows": 43,
+   "columns": [
+    "video_code",
+    "match_code",
+    "provider_code",
+    "camera_view",
+    "uri",
+    "frame_rate_fps",
+    "access_level"
+   ],
+   "filters": [
+    "video_code",
+    "match_code",
+    "provider_code"
    ]
   }
  ]
