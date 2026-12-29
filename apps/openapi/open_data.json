@@ -770,8 +770,8 @@
      "羽球技戰術（badminton_shuttleset）"
     ],
     "operationId": "get_badminton_shuttleset_quality_issue",
-    "summary": "資料品質紀錄　206 筆",
-    "description": "Staging 表 `staging.badminton_shuttleset_quality_issue`（共 206 筆）。標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
+    "summary": "資料品質紀錄　232 筆",
+    "description": "Staging 表 `staging.badminton_shuttleset_quality_issue`（共 232 筆）。標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
     "parameters": [
      {
       "name": "limit",
@@ -858,7 +858,7 @@
         },
         "example": {
          "dataset": "badminton_shuttleset/quality_issue",
-         "total": 206,
+         "total": 232,
          "limit": 1,
          "offset": 0,
          "items": [
@@ -956,6 +956,14 @@
       "schema": {
        "type": "string"
       }
+     },
+     {
+      "name": "point_loser_code",
+      "in": "query",
+      "description": "篩選：point_loser_code 等於此值（失分者之業務碼（標準欄位 point_loser_id 對外以業務碼表示））",
+      "schema": {
+       "type": "string"
+      }
      }
     ],
     "responses": {
@@ -1003,6 +1011,7 @@
            "win_reason": "NET",
            "win_reason_detail": "NET_SHORT",
            "quality_status": "NORMAL",
+           "point_loser_code": "TW-BDM-P-282643",
            "point_to": "A",
            "shots": 6,
            "lose_reason_src": "未過網"
@@ -5707,6 +5716,11 @@
       "nullable": true,
       "description": "回合品質標記。本回合資料之標註品質"
      },
+     "point_loser_code": {
+      "type": "string",
+      "nullable": true,
+      "description": "失分者之業務碼（標準欄位 point_loser_id 對外以業務碼表示）"
+     },
      "point_to": {
       "type": "string",
       "nullable": true,
@@ -5791,12 +5805,12 @@
      "landing_x_m": {
       "type": "number",
       "nullable": true,
-      "description": "落點座標之 X 軸（沿球網方向）。羽球落點於球場座標系統之位置（單位：m）"
+      "description": "落點座標之 X 軸（沿球網方向）。本拍球被下一拍擊中或落地之位置（球於球場平面之投影）（單位：m）"
      },
      "landing_y_m": {
       "type": "number",
       "nullable": true,
-      "description": "落點座標之 Y 軸（沿場地長度方向）。羽球落點於球場座標系統之位置（單位：m）"
+      "description": "落點座標之 Y 軸（沿場地長度方向）。本拍球被下一拍擊中或落地之位置（球於球場平面之投影）（單位：m）"
      },
      "landing_height": {
       "type": "string",
@@ -5842,7 +5856,7 @@
      "landing_area": {
       "type": "number",
       "nullable": true,
-      "description": "落點區域。羽球落點所在之場區代碼"
+      "description": "落點區域。本拍球被下一拍擊中或落地之位置所在之場區代碼"
      },
      "hit_x_m": {
       "type": "number",
@@ -6648,7 +6662,7 @@
    "table": "quality_issue",
    "entity": null,
    "label": "資料品質紀錄",
-   "rows": 206,
+   "rows": 232,
    "columns": [
     "source",
     "rule",
@@ -6683,6 +6697,7 @@
     "win_reason",
     "win_reason_detail",
     "quality_status",
+    "point_loser_code",
     "point_to",
     "shots",
     "lose_reason_src"
@@ -6690,7 +6705,8 @@
    "filters": [
     "rally_code",
     "match_game_code",
-    "match_code"
+    "match_code",
+    "point_loser_code"
    ]
   },
   {
