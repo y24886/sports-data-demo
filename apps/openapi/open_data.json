@@ -770,8 +770,8 @@
      "羽球技戰術（badminton_shuttleset）"
     ],
     "operationId": "get_badminton_shuttleset_quality_issue",
-    "summary": "資料品質紀錄　184 筆",
-    "description": "Staging 表 `staging.badminton_shuttleset_quality_issue`（共 184 筆）。標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
+    "summary": "資料品質紀錄　206 筆",
+    "description": "Staging 表 `staging.badminton_shuttleset_quality_issue`（共 206 筆）。標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
     "parameters": [
      {
       "name": "limit",
@@ -858,7 +858,7 @@
         },
         "example": {
          "dataset": "badminton_shuttleset/quality_issue",
-         "total": 184,
+         "total": 206,
          "limit": 1,
          "offset": 0,
          "items": [
@@ -1027,8 +1027,8 @@
      "羽球技戰術（badminton_shuttleset）"
     ],
     "operationId": "get_badminton_shuttleset_shot",
-    "summary": "Shot（擊球）　36,484 筆",
-    "description": "Staging 表 `staging.badminton_shuttleset_shot`（共 36,484 筆）。欄位定義依規範書資料典之 Shot 實體；標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
+    "summary": "Shot（擊球）　36,482 筆",
+    "description": "Staging 表 `staging.badminton_shuttleset_shot`（共 36,482 筆）。欄位定義依規範書資料典之 Shot 實體；標示「延伸欄位」者為來源追溯或分析輔助欄位，不屬標準。可用 `limit`／`offset` 分頁，以欄位名稱為參數篩選（等於）。",
     "parameters": [
      {
       "name": "limit",
@@ -1163,7 +1163,7 @@
         },
         "example": {
          "dataset": "badminton_shuttleset/shot",
-         "total": 36484,
+         "total": 36482,
          "limit": 1,
          "offset": 0,
          "items": [
@@ -6648,7 +6648,7 @@
    "table": "quality_issue",
    "entity": null,
    "label": "資料品質紀錄",
-   "rows": 184,
+   "rows": 206,
    "columns": [
     "source",
     "rule",
@@ -6700,7 +6700,7 @@
    "table": "shot",
    "entity": "Shot",
    "label": "Shot（擊球）",
-   "rows": 36484,
+   "rows": 36482,
    "columns": [
     "shot_code",
     "rally_code",
